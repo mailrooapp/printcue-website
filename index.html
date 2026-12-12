@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PrintCue website</title>
+<meta name="claude:search" content="Marketing page for PrintCue, a Mac app that makes a USB printer plugged into a Mac show up in the Print menu on iPhone and iPad. It covers how setup works, what you can print, paper sizes per printer type, privacy on home Wi-Fi, pricing and a short FAQ. This is a pre-launch design draft with a $9.99 price and a placeholder download link.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PrintCue shares the USB printer plugged into your Mac with your iPhone, Android phone or Windows PC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0C18;--bg2:#15122A;--line:#2A2545;--ink:#F2F0F9;--soft:#C9C6D6;--mute:#A4A2B8;--vi:#6A45FF;--vi2:#A994FF;--teal:#2DD4BF;--deep:#120A36;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;margin:0}
+h1{font-size:clamp(46px,8.4vw,112px)}
+h2{font-size:clamp(38px,6vw,80px)}
+h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.15}
+p{margin:0;color:var(--soft)}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.5vw,48px)}
+section{padding:clamp(80px,12vw,160px) 0}
+.grad{background:linear-gradient(95deg,var(--vi2) 0%,#fff 45%,var(--teal) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:clamp(19px,1.8vw,23px);color:var(--soft);max-width:30em}
+.kick{display:inline-block;font:600 14px/1 "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 17px Inter;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--vi);color:#fff;box-shadow:0 14px 44px -10px #6A45FFcc}
+.btn.p:hover{background:#7b5aff}
+.btn.g{color:var(--ink);border:1.5px solid var(--line);background:#15122A80}
+.btn.g:hover{border-color:var(--vi2)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:12px}
+.draft{background:#2DD4BF14;border-bottom:1px solid #2DD4BF44;color:#BFF5EC;font-size:13px;text-align:center;padding:8px 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0E0C18d9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #2A254580}
+nav .w{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font:700 26px "Space Grotesk";letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.mark{width:46px;height:46px;flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--soft);border-radius:999px}
+nav ul a:hover{color:#fff;background:#ffffff0d}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:clamp(48px,8vw,104px) 0 clamp(72px,9vw,120px);background:radial-gradient(55% 65% at 80% 40%,#3517B880,transparent 70%),radial-gradient(35% 45% at 5% 95%,#2DD4BF22,transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,64px);align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--soft);background:#15122Acc;margin-bottom:28px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.hero .big{margin:28px 0 36px}
+.hero .big{color:var(--ink);font-weight:500}
+.grad.any{font-weight:700;background-image:linear-gradient(95deg,var(--vi2) 0%,#fff 25%,var(--teal) 50%,#fff 75%,var(--vi2) 100%);background-size:200% 100%;animation:shine 6s linear infinite;filter:drop-shadow(0 0 14px #6A45FF66)}
+@keyframes shine{to{background-position:-200% 0}}
+.grad.shine{background-image:linear-gradient(95deg,var(--vi2) 0%,#fff 25%,var(--teal) 50%,#fff 75%,var(--vi2) 100%);background-size:200% 100%;animation:shine 6s linear infinite;animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.grad.any,.grad.shine{animation:none}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.osb{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px 10px 12px;border-radius:999px;border:1px solid #2DD4BF55;background:linear-gradient(90deg,#2DD4BF1f,#6A45FF1f);color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;box-shadow:0 0 24px #2DD4BF22}
+.osb svg{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--teal);color:#0E0C18;flex:none}
+.osb b{font-weight:700;font-family:"Space Grotesk",sans-serif}
+.small{font-size:14px;color:var(--mute);margin-top:18px}
+.stage{position:relative;width:100%;max-width:520px;aspect-ratio:1;justify-self:center}
+.hero-logo{display:block;width:100%;height:100%;filter:drop-shadow(0 40px 90px #6A45FF66)}
+.sticker{position:absolute;display:flex;gap:10px;align-items:center;background:#15122Af0;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font:600 15px "Space Grotesk";box-shadow:0 24px 50px -20px #000;white-space:nowrap}
+.sticker i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none}
+.sticker.a{left:-6%;top:10%;transform:rotate(-4deg)}
+.sticker.b{right:-4%;bottom:8%;transform:rotate(3deg);background:var(--vi);border-color:#8c70ff;color:#fff}
+.sticker.b i{background:#fff;box-shadow:none}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.stage{max-width:400px}.sticker.a{left:0}.sticker.b{right:0}}
+@media(max-width:400px){.sticker{font-size:13px;padding:9px 12px}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:22px 0}
+.track{display:flex;width:max-content;animation:slide 108s linear infinite;will-change:transform}
+.grp{display:flex;flex:none;align-items:center}
+.track span{font:600 clamp(22px,3vw,34px) "Space Grotesk";letter-spacing:-.02em;padding:0 22px;white-space:nowrap;color:var(--soft)}
+.track span{color:var(--ink)}
+.track b{color:var(--vi2);padding:0 4px;font-weight:600}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* how */
+.how .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(40px,6vw,96px);align-items:center}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:clamp(64px,8vw,96px) minmax(0,1fr);gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.num{font:700 clamp(48px,6vw,76px)/.8 "Space Grotesk";color:transparent;-webkit-text-stroke:1.5px var(--vi2)}
+.steps li:nth-child(3) .num{-webkit-text-stroke-color:var(--teal)}
+.steps p{margin-top:8px}
+@media(max-width:900px){.how .w{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/19;background:#08070f;border-radius:46px;padding:12px;border:1px solid #3a3460;box-shadow:0 60px 120px -40px #6A45FF88,inset 0 0 0 2px #1d1a33;position:relative}
+.scr{height:100%;border-radius:36px;background:linear-gradient(180deg,#1b1832,#110f22);overflow:hidden;display:flex;flex-direction:column;padding:44px 14px 14px;position:relative}
+.scr::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#000}
+.ptop{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:14px}
+.ptop span{color:var(--vi2)}.ptop b{font-weight:600}.ptop em{font-style:normal;font-weight:600;color:var(--vi2)}
+.prow{display:flex;justify-content:space-between;gap:8px;background:#ffffff0c;padding:11px 12px;font-size:13px;border-bottom:1px solid #ffffff10}
+.prow:first-of-type{border-radius:12px 12px 0 0}.prow.l{border-radius:0 0 12px 12px;border:0}
+.prow span{color:var(--mute)}
+.prow b{font-weight:500;display:flex;align-items:center;gap:6px}
+.prow b i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.pprev{flex:1;margin-top:16px;display:grid;place-items:center}
+.pprev div{width:58%;aspect-ratio:8.5/11;background:#F3F0FA;border-radius:4px;padding:12% 10%;display:grid;gap:7%;align-content:start;box-shadow:0 20px 40px -14px #000}
+.pprev s{display:block;height:6px;border-radius:3px;background:#D6D0E8}
+.pprev s.h{height:30px;background:linear-gradient(135deg,#A994FF,#2DD4BF);border-radius:4px}
+.pprev s:nth-child(3){width:80%}.pprev s:nth-child(5){width:60%}
+
+/* prints bento */
+.head{max-width:820px;margin-bottom:56px}
+.head .big{margin-top:22px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px}
+.cell{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
+.cell p{font-size:15.5px}
+.cell .art{flex:1;display:grid;place-items:center;margin-bottom:16px}
+.cell.photo{grid-column:span 2;grid-row:span 2;background:radial-gradient(70% 60% at 50% 30%,#6A45FF44,transparent 70%),var(--bg2)}
+.cell.label{grid-column:span 2;background:linear-gradient(135deg,var(--deep),#1c1340);border-color:#6A45FF66}
+.tag{align-self:flex-start;font:600 12px/1 Inter;letter-spacing:.06em;text-transform:uppercase;color:#0E0C18;background:var(--teal);border-radius:999px;padding:6px 10px;margin-bottom:6px}
+.pics{position:relative;width:min(300px,90%);aspect-ratio:1.2}
+.pics i{position:absolute;width:56%;aspect-ratio:4/3;border-radius:6px;border:7px solid #F3F0FA;box-shadow:0 26px 50px -16px #000}
+.pics i:nth-child(1){left:0;top:18%;transform:rotate(-8deg);background:linear-gradient(160deg,#FFB86B,#FF6B9A 55%,#6A45FF)}
+.pics i:nth-child(2){right:0;top:6%;transform:rotate(6deg);background:linear-gradient(200deg,#2DD4BF,#1b6c8f 60%,#120A36)}
+.pics i:nth-child(3){left:22%;bottom:0;transform:rotate(-1deg);background:radial-gradient(circle at 70% 30%,#FFE08A 12%,transparent 13%),linear-gradient(180deg,#7CC6FF,#A994FF 70%,#3a7a54 71%)}
+.doc{width:62px;aspect-ratio:8.5/11;background:#F3F0FA;border-radius:4px;padding:9px 8px;display:grid;gap:5px;align-content:start;box-shadow:0 18px 30px -12px #000;transform:rotate(-4deg)}
+.doc s{display:block;height:4px;border-radius:2px;background:#C9C2DE}.doc s:first-child{background:var(--vi);width:60%}
+.tix{width:110px;height:52px;background:#F3F0FA;border-radius:8px;position:relative;transform:rotate(5deg);box-shadow:0 18px 30px -12px #000;background-image:linear-gradient(90deg,transparent 70%,#C9C2DE 70%,#C9C2DE 71%,transparent 71%)}
+.tix::after{content:"";position:absolute;left:12px;top:14px;width:52px;height:6px;border-radius:3px;background:var(--teal);box-shadow:0 12px 0 #C9C2DE}
+.lab{width:84px;aspect-ratio:4/6;background:#F3F0FA;border-radius:5px;padding:9px;display:grid;grid-template-rows:6px 6px 1fr 5px;gap:6px;transform:rotate(-5deg);box-shadow:0 20px 40px -14px #000}
+.lab s{display:block;background:#4a4858;border-radius:2px}.lab s:nth-child(2){width:65%;background:#9a96ad}
+.lab s:nth-child(3){background:repeating-linear-gradient(90deg,#0E0C18 0 2px,transparent 2px 4px,#0E0C18 4px 6px,transparent 6px 9px)}
+.cell.label{flex-direction:row;align-items:center;gap:24px}
+.cell.label .art{flex:none;margin:0}
+.cell.label div.t{display:flex;flex-direction:column;gap:6px}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.cell.photo{grid-row:span 1;min-height:340px}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.cell.photo,.cell.label{grid-column:auto}.cell.label{flex-direction:column;align-items:flex-start}}
+
+/* paper */
+.scan .head{margin:0 auto 48px;text-align:center}
+.scan .head .big{margin-left:auto;margin-right:auto}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,36px);align-items:center;max-width:980px;margin:0 auto}
+.lab-card{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px);display:grid;gap:18px}
+.paperl{background:#F3F0FA;border-radius:12px;padding:22px 20px 14px;box-shadow:0 24px 50px -24px #000}
+.bc{display:block;width:100%;height:auto}
+.lab-card figcaption{display:flex;justify-content:center}
+.lab-card .side{font:600 14px "Space Grotesk";color:var(--soft);letter-spacing:.02em}
+.chip{font:700 14px Inter,sans-serif;padding:6px 14px;border-radius:999px}
+.chip.bad{background:#F8717122;color:#FCA5A5;border:1px solid #F8717155}
+.chip.good{background:#2DD4BF22;color:#99F6E4;border:1px solid #2DD4BF66;box-shadow:0 0 18px #2DD4BF44}
+.arrow{font:700 34px "Space Grotesk";color:var(--vi2)}
+@media (max-width:720px){.ba{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.paper{background:linear-gradient(180deg,var(--bg),var(--deep) 50%,var(--bg))}
+.paper .head{margin:0 auto 40px;text-align:center}
+.paper .big{margin-left:auto;margin-right:auto}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px}
+.seg button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--soft);font:600 15px Inter;cursor:pointer}
+.seg button:hover{color:#fff}
+.seg button[aria-selected=true]{background:var(--vi);color:#fff}
+@media(max-width:480px){.seg{border-radius:24px}.seg button{padding:0 14px}}
+.board{margin-top:36px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,36px)}
+.found{display:flex;gap:12px;align-items:center;justify-content:center;font:600 17px "Space Grotesk";margin-bottom:26px}
+.found i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.tiles .tile{flex:0 1 150px;min-width:130px}
+.tile{border:1px solid var(--line);border-radius:20px;padding:18px 12px 14px;display:grid;justify-items:center;gap:10px;text-align:center;background:var(--bg);animation:pop .35s ease both}
+.tile .sh{height:120px;display:flex;align-items:flex-end;justify-content:center}
+.tile .sh i{display:block;background:#F3F0FA;border-radius:3px;box-shadow:0 12px 24px -10px #000}
+.tile b{font:600 15px "Space Grotesk"}
+.tile span{font-size:13px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.no{margin-top:22px;font-size:15px;color:var(--mute);text-align:center}
+.no s{color:#ff9a9a}
+
+/* app */
+.app .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,88px);align-items:center}
+@media(max-width:940px){.app .w{grid-template-columns:minmax(0,1fr)}}
+.win{background:#15122A;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -40px #000,0 0 0 1px #ffffff08}
+.bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);font:600 13px Inter;color:var(--mute)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin:0 auto;padding-right:44px}
+.wb{padding:20px;display:grid;gap:14px}
+.status{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.status b{display:block;font:600 17px "Space Grotesk"}.status span{font-size:13.5px;color:var(--teal)}
+.orb{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#D9D4F0 55%,#9C93C4);box-shadow:0 0 0 4px #2DD4BF33,0 0 24px #2DD4BF66;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #2DD4BF12,0 0 32px #2DD4BF88}}
+.feed{display:grid;gap:8px}
+.bub{justify-self:start;max-width:94%;background:#1f1b38;border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:14px}
+.bub small{display:block;font-size:11.5px;color:var(--mute)}
+.bub.ok{background:var(--vi);color:#fff}.bub.ok small{color:#E2DBFF}
+.fix{border:1px dashed #2DD4BF88;border-radius:16px;padding:14px 16px;font-size:14px;color:var(--soft);display:flex;gap:12px;align-items:flex-start}
+.fix b{color:var(--ink);display:block;font:600 15px "Space Grotesk";margin-bottom:2px}
+.fix svg{flex:none;width:22px;height:22px;margin-top:2px}
+.list{list-style:none;padding:0;margin:40px 0 0;display:grid}
+.list li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start}
+.list li::before{content:"";width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230E0C18' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.list b{display:block;color:var(--ink);font:600 18px "Space Grotesk"}
+.list span{color:var(--soft);font-size:15.5px}
+
+/* privacy */
+.priv{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.priv .big{margin:22px auto 0}
+.flow{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;max-width:900px;margin-inline:auto}
+.node{display:grid;justify-items:center;gap:14px;font:600 clamp(18px,2.2vw,24px) "Space Grotesk"}
+.node .ic{width:clamp(72px,10vw,108px);aspect-ratio:1;border-radius:30%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.node .ic svg{width:48%;height:48%}
+.wire{width:clamp(28px,7vw,90px);height:2px;background:repeating-linear-gradient(90deg,var(--vi2) 0 8px,transparent 8px 14px);background-size:28px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:28px 0}}
+.offline{display:inline-flex;align-items:center;gap:10px;margin-top:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.offline s{color:#ff9a9a;text-decoration-thickness:2px}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr);gap:8px}.wire{width:2px;height:36px;justify-self:center;background:repeating-linear-gradient(180deg,var(--vi2) 0 8px,transparent 8px 14px);animation:none}}
+
+/* get */
+.get .card{position:relative;overflow:hidden;border-radius:40px;padding:clamp(40px,7vw,96px) clamp(22px,6vw,80px);text-align:center;background:radial-gradient(70% 90% at 50% 110%,#6A45FFaa,transparent 70%),radial-gradient(40% 60% at 100% 0%,#2DD4BF33,transparent 70%),var(--deep);border:1px solid #6A45FF55}
+.get .mark{width:96px;height:96px;margin:0 auto 28px;display:block;filter:drop-shadow(0 20px 40px #6A45FF99)}
+.get .big{margin:22px auto 0}
+.price{display:inline-flex;flex-direction:column;gap:2px;margin:36px 0 30px}
+.price b{font:700 clamp(44px,6vw,64px)/1 "Space Grotesk";letter-spacing:-.03em}
+.price span{font-size:14px;color:var(--mute)}
+.get .cta{justify-content:center}
+.get .small{max-width:34em;margin:22px auto 0}
+
+/* faq */
+.faq .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media(max-width:900px){.faq .w{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:600 clamp(18px,1.8vw,21px)/1.3 "Space Grotesk";display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--vi2);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;max-width:40em}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .w{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .brand{color:var(--ink);font-size:18px}
+footer .mark{width:30px;height:30px}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft)}
+footer a:hover{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="PrintCue home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="bg-n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"/><stop offset="1" stop-color="#3517B8"/></linearGradient><radialGradient id="ball-n" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F0FA"/><stop offset="1" stop-color="#C9C2DE"/></radialGradient><filter id="blur-n" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter><filter id="blur2-n" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter><filter id="sh-n" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="sq-n"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg-n)"/><g clip-path="url(#sq-n)"><circle cx="300" cy="260" r="260" fill="#A994FF" opacity=".35" filter="url(#blur2-n)"/><rect x="352" y="706" width="200" height="34" rx="17" fill="#FFFFFF" opacity=".95"/><path d="M338 552 L452 688 L728 368" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 56"/><g transform="rotate(0 727.0 256.0)" opacity="1" ><path d="M676 176 H768 L802 210 V312 Q802 336 778 336 H676 Q652 336 652 312 V200 Q652 176 676 176 Z" fill="#FFFFFF" stroke="none" stroke-width="6"/><path d="M768 176 V196 Q768 210 782 210 H802" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="6"/><rect x="674" y="226" width="92" height="18" rx="9" fill="#6A45FF" opacity="0.55"/><rect x="674" y="270" width="55.199999999999996" height="18" rx="9" fill="#6A45FF" opacity="0.55"/></g><rect x="582" y="300" width="272" height="150" rx="44" fill="#120A36" stroke="#FFFFFF" stroke-width="10"/><rect x="626" y="326" width="184" height="18" rx="9" fill="#FFFFFF" opacity=".8"/><circle cx="818" cy="414" r="11" fill="#2DD4BF"/><circle cx="290" cy="494" r="74" fill="url(#ball-n)"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZWQ4ZGJiMS0zNWYzLTRlYWItYTBmMS04YWNkOGFhODNmNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOCaV5X8u7SGEiCWNxGT6e8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNTU2YzNhMy1jMjU2LTQ5MmEtYWQ2Ni02Y2I1NTI2ZTk1NzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSLisb2LEimAr0vtS55+viwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghfoZpKReIQHhqjAfGErfk7wSf+dxHpX9P8CYSAa12eqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLh3p3dhB9XeA5JBOAuyzTkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICsWNdwofnpDo/fwN0BQfjCDmBy73uU6j/s7NXnFX3/MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQhqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZlZDhkYmIxLTM1ZjMtNGVhYi1hMGYxLThhY2Q4YWE4M2Y0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY3YzEyY2QzLTgwMWItNGEzZi1iMjQ3LTQwODQyYjc1ZjA1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCF+hmkpF4hAeGqMB8YSt+TvBJ/53Eelf0/wJhIBrXZ6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggj27l5Ub/Y+ErshlG01WQ4hokGW4uxp0W52gxuSDaacqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRcISvmvQxy2gd11iXp5uuE8iZ3XqOgbTCPxFmwJZ+at0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP++rPWKOaqdwX/ltvWfRHPyUeSb6G6iWEvFWuh2oBvicRJ+4Pf4/G92KC2WiMtNrak59abH/kXqYJA9AeiXK08=</c2pa:manifest></metadata></svg>PrintCue</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#print">What you can print</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn p" href="#get">Get PrintCue</a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="w">
+    <div>
+      <span class="pill"><i></i>Print from iPhone, Android or PC</span>
+      <h1>Wireless printing for the printer <span class="grad shine">you already have.</span></h1>
+      <p class="big">Plug it into your Mac, and print to it wirelessly from <span class="grad any">any phone, tablet or PC.</span></p>
+      <div class="cta">
+        <a class="btn p" href="#get">Try it free</a>
+        <a class="btn g" href="#how">See how it works</a>
+      </div>
+      <p class="small">Old or new, if your Mac can print to it, your other devices can too. Nothing to install on your phone.</p>
+      <a class="osb" href="#get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with <b>macOS Golden Gate</b></a>
+    </div>
+    <div class="stage">
+      <svg class="pc-anim v2 hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"  role="img" aria-label="PrintCue animated logo" xmlns:c2pa="http://c2pa.org/manifest"><style>.v2 .dn{opacity:0}
+.v2 .b2{transform-origin:0 0;animation:b2 4.8s infinite}
+.v2 .c2{transform-box:fill-box;transform-origin:center bottom;animation:c2 4.8s infinite}
+.v2 .p2{transform-box:fill-box;transform-origin:center;animation:p2 4.8s infinite}
+.v2 .l2{transform-box:fill-box;transform-origin:center;animation:l2 4.8s infinite}
+.v2 .g2{animation:g2 4.8s infinite}
+.v2 .k2{stroke-dasharray:120;animation:k2 4.8s infinite}
+.v2 .am0{animation:am0 4.8s linear infinite}@keyframes am0{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(215.8px,257.5px)}}
+.v2 .ao0{animation:ao0 4.8s step-end infinite}@keyframes ao0{0%{opacity:0} 94.28%{opacity:0} 94.33%{opacity:1} 100%{opacity:1}}
+.v2 .am1{animation:am1 4.8s linear infinite}@keyframes am1{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(215.8px,257.5px)}}
+.v2 .ao1{animation:ao1 4.8s step-end infinite}@keyframes ao1{0%{opacity:0} 94.75%{opacity:0} 94.8%{opacity:1} 100%{opacity:1}}
+.v2 .am2{animation:am2 4.8s linear infinite}@keyframes am2{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(215.8px,257.5px)}}
+.v2 .ao2{animation:ao2 4.8s step-end infinite}@keyframes ao2{0%{opacity:0} 95.23%{opacity:0} 95.28%{opacity:1} 100%{opacity:1}}
+.v2 .am3{animation:am3 4.8s linear infinite}@keyframes am3{0%{transform:translate(0.0px,0.0px)} 86.15%{transform:translate(185.9px,221.8px)} 100%{transform:translate(216.3px,186.6px)}}
+.v2 .ao3{animation:ao3 4.8s step-end infinite}@keyframes ao3{0%{opacity:0} 95.7%{opacity:0} 95.75%{opacity:1} 100%{opacity:1}}
+.v2 .am4{animation:am4 4.8s linear infinite}@keyframes am4{0%{transform:translate(0.0px,0.0px)} 69.48%{transform:translate(150.0px,178.9px)} 100%{transform:translate(216.9px,101.3px)}}
+.v2 .ao4{animation:ao4 4.8s step-end infinite}@keyframes ao4{0%{opacity:0} 96.2%{opacity:0} 96.25%{opacity:1} 100%{opacity:1}}
+.v2 .am5{animation:am5 4.8s linear infinite}@keyframes am5{0%{transform:translate(0.0px,0.0px)} 52.82%{transform:translate(114.0px,136.0px)} 100%{transform:translate(217.5px,15.9px)}}
+.v2 .ao5{animation:ao5 4.8s step-end infinite}@keyframes ao5{0%{opacity:1} 13.15%{opacity:1} 13.2%{opacity:0} 96.67%{opacity:0} 96.72%{opacity:1} 100%{opacity:1}}
+.v2 .am6{animation:am6 4.8s linear infinite}@keyframes am6{0%{transform:translate(0.0px,0.0px)} 36.15%{transform:translate(78.0px,93.1px)} 100%{transform:translate(218.1px,-69.4px)}}
+.v2 .ao6{animation:ao6 4.8s step-end infinite}@keyframes ao6{0%{opacity:1} 15.85%{opacity:1} 15.9%{opacity:0} 97.15%{opacity:0} 97.2%{opacity:1} 100%{opacity:1}}
+.v2 .am7{animation:am7 4.8s linear infinite}@keyframes am7{0%{transform:translate(0.0px,0.0px)} 19.48%{transform:translate(42.1px,50.2px)} 100%{transform:translate(218.7px,-154.7px)}}
+.v2 .ao7{animation:ao7 4.8s step-end infinite}@keyframes ao7{0%{opacity:1} 23.05%{opacity:1} 23.1%{opacity:0} 97.62%{opacity:0} 97.67%{opacity:1} 100%{opacity:1}}
+.v2 .am8{animation:am8 4.8s linear infinite}@keyframes am8{0%{transform:translate(0.0px,0.0px)} 2.82%{transform:translate(6.1px,7.2px)} 100%{transform:translate(219.3px,-240.0px)}}
+.v2 .ao8{animation:ao8 4.8s step-end infinite}@keyframes ao8{0%{opacity:1} 20.93%{opacity:1} 20.98%{opacity:0} 98.1%{opacity:0} 98.15%{opacity:1} 100%{opacity:1}}
+.v2 .am9{animation:am9 4.8s linear infinite}@keyframes am9{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao9{animation:ao9 4.8s step-end infinite}@keyframes ao9{0%{opacity:1} 27.47%{opacity:1} 27.52%{opacity:0} 98.6%{opacity:0} 98.65%{opacity:1} 100%{opacity:1}}
+.v2 .am10{animation:am10 4.8s linear infinite}@keyframes am10{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao10{animation:ao10 4.8s step-end infinite}@keyframes ao10{0%{opacity:1} 28.52%{opacity:1} 28.57%{opacity:0} 100%{opacity:0}}
+.v2 .am11{animation:am11 4.8s linear infinite}@keyframes am11{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao11{animation:ao11 4.8s step-end infinite}@keyframes ao11{0%{opacity:1} 29.77%{opacity:1} 29.82%{opacity:0} 100%{opacity:0}}
+.v2 .am12{animation:am12 4.8s linear infinite}@keyframes am12{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao12{animation:ao12 4.8s step-end infinite}@keyframes ao12{0%{opacity:1} 31.47%{opacity:1} 31.52%{opacity:0} 100%{opacity:0}}
+.v2 .am13{animation:am13 4.8s linear infinite}@keyframes am13{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao13{animation:ao13 4.8s step-end infinite}@keyframes ao13{0%{opacity:1} 34.28%{opacity:1} 34.33%{opacity:0} 100%{opacity:0}}
+.v2 .am14{animation:am14 4.8s linear infinite}@keyframes am14{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao14{animation:ao14 4.8s step-end infinite}@keyframes ao14{0%{opacity:1} 28.55%{opacity:1} 28.6%{opacity:0} 100%{opacity:0}}
+.v2 .am15{animation:am15 4.8s linear infinite}@keyframes am15{0%{transform:translate(0.0px,0.0px)} 100%{transform:translate(219.5px,-254.4px)}}
+.v2 .ao15{animation:ao15 4.8s step-end infinite}@keyframes ao15{0%{opacity:1} 11.88%{opacity:1} 11.93%{opacity:0} 100%{opacity:0}}
+@keyframes b2{
+0%{transform:translate(278.9px,481.5px) scale(1);opacity:1}
+6%{transform:translate(278.9px,481.5px) scale(1);opacity:1;animation-timing-function:ease-out}
+11%{transform:translate(267.3px,467.7px) scale(1);animation-timing-function:cubic-bezier(.15,.6,.5,1)}
+24%{transform:translate(452px,632px) scale(1);animation-timing-function:ease-out}
+25%{transform:translate(452px,642px) scale(1.12,.86);animation-timing-function:ease-out}
+26.5%{transform:translate(452px,632px) scale(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+44%{transform:translate(720px,377.3px) scale(.85);opacity:1}
+45%{transform:translate(720px,377.3px) scale(.85);opacity:0}
+93.9%{transform:translate(196.7px,383.4px) scale(.57);opacity:0}
+94%{transform:translate(196.7px,383.4px) scale(.57);opacity:1;animation-timing-function:ease-out}
+100%{transform:translate(278.9px,481.5px) scale(1);opacity:1}}
+.v2 .qa{animation:qa 14.4s infinite}
+.v2 .qb{animation:qb 14.4s infinite}
+.v2 .qp{animation:qp 14.4s infinite}
+.v2 .t3{animation:t3 14.4s infinite}
+.v2 .t2{animation:t2 14.4s infinite}
+.v2 .t1{animation:t1 14.4s infinite}
+@keyframes qa{0%,31.3%{opacity:1}31.4%,98%{opacity:0}100%{opacity:1}}
+@keyframes qb{0%,31.3%{transform:none;opacity:1;animation-timing-function:ease-out}33.3%,64.6%{transform:translate(61.7px,73.6px);opacity:1}64.7%,97.9%{transform:translate(61.7px,73.6px);opacity:0}98%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes qp{0%,81.7%{opacity:1}83.5%,98%{opacity:0}100%{opacity:1}}
+@keyframes t3{0%,14.9%{opacity:1}15%,98%{opacity:0}100%{opacity:1}}
+@keyframes t2{0%,14.9%{opacity:0}15%,48.2%{opacity:1}48.3%,100%{opacity:0}}
+@keyframes t1{0%,48.2%{opacity:0}48.3%,81.7%{opacity:1}81.8%,100%{opacity:0}}
+@keyframes g2{
+0%,48%{transform:translateY(170px);opacity:1;animation-timing-function:ease-out}
+52%,55%{transform:translateY(135px);animation-timing-function:ease-out}
+59%,62%{transform:translateY(100px);animation-timing-function:ease-out}
+66%,69%{transform:translateY(65px);animation-timing-function:ease-out}
+73%{transform:translateY(30px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+78%{transform:translateY(-58px);animation-timing-function:ease-in-out}
+81%,94%{transform:translateY(-50px);opacity:1}
+97%{transform:translateY(-50px);opacity:0}
+97.1%{transform:translateY(170px);opacity:0}
+100%{transform:translateY(170px);opacity:1}}
+@keyframes c2{0%,24%{transform:none}25%{transform:translateY(7px) scaleX(1.06)}27%{transform:translateY(-2px)}29%,100%{transform:none}}
+@keyframes p2{0%,43.5%{transform:none}45.5%{transform:translateY(-9px) scale(1.025)}47.5%{transform:translateY(3px)}49.5%,100%{transform:none}}
+@keyframes l2{0%,44%{transform:none;opacity:1}46%{transform:scale(1.9);opacity:1}50%{transform:none;opacity:1}55%{opacity:.3}60%{opacity:1}65%{opacity:.3}70%{opacity:1}75%{opacity:.3}80%,100%{opacity:1}}
+@keyframes k2{0%,81%{stroke-dashoffset:120;animation-timing-function:ease-out}86%,97%{stroke-dashoffset:0}97.1%,100%{stroke-dashoffset:120}}
+@media (prefers-reduced-motion: reduce){.v2 *{animation:none!important}.v2 .k2{stroke-dashoffset:0}.v2 .g2{transform:translateY(-50px)}.v2 .b2{opacity:0}.v2 .dn{display:none}.v2 .t2,.v2 .t1{opacity:0}}</style><defs>
+<linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"></stop><stop offset="1" stop-color="#3517B8"></stop></linearGradient>
+<radialGradient id="mball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F3F0FA"></stop><stop offset="1" stop-color="#C9C2DE"></stop></radialGradient>
+<filter id="mblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"></feGaussianBlur></filter>
+<clipPath id="msq"><rect x="100" y="100" width="824" height="824" rx="185"></rect></clipPath>
+<clipPath id="mslot"><rect x="560" y="0" width="340" height="312"></rect></clipPath>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#mbg)"></rect>
+<g clip-path="url(#msq)">
+<circle cx="300" cy="260" r="260" fill="#A994FF" opacity=".35" filter="url(#mblur)"></circle>
+<rect class="c2" x="352" y="706" width="200" height="34" rx="17" fill="#FFFFFF" opacity=".95"></rect>
+<g><g class="ant ao0 dn"><circle class="am0" cx="158.1" cy="337.4" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao1 dn"><circle class="am1" cx="194.1" cy="380.3" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao2 dn"><circle class="am2" cx="230.1" cy="423.2" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao3 dn"><circle class="am3" cx="266.1" cy="466.2" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao4 dn"><circle class="am4" cx="302.0" cy="509.1" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao5"><circle class="am5" cx="338.0" cy="552.0" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao6"><circle class="am6" cx="374.0" cy="594.9" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao7"><circle class="am7" cx="409.9" cy="637.8" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao8"><circle class="am8" cx="445.9" cy="680.8" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao9"><circle class="am9" cx="482.4" cy="652.8" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao10"><circle class="am10" cx="519.0" cy="610.4" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao11"><circle class="am11" cx="555.5" cy="567.9" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao12"><circle class="am12" cx="592.1" cy="525.5" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao13"><circle class="am13" cx="628.7" cy="483.1" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao14"><circle class="am14" cx="665.3" cy="440.7" r="15" fill="#FFFFFF"></circle></g>
+<g class="ant ao15"><circle class="am15" cx="701.8" cy="398.3" r="15" fill="#FFFFFF"></circle></g></g>
+<g clip-path="url(#mslot)"><g class="g2"><path d="M676 176 H768 L802 210 V312 Q802 336 778 336 H676 Q652 336 652 312 V200 Q652 176 676 176 Z" fill="#FFFFFF"></path>
+<rect x="674" y="226" width="92" height="18" rx="9" fill="#6A45FF" opacity=".55"></rect>
+<path class="k2" d="M688 294 L712 314 L756 274" fill="none" stroke="#6A45FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+</g></g>
+<g class="qb"><circle cx="135" cy="309.8" r="42" fill="url(#mball)"></circle><text x="135" y="326.8" font-size="48" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" text-anchor="middle" fill="#4524D6">3</text></g>
+<g class="qa"><circle cx="196.7" cy="383.4" r="42" fill="url(#mball)"></circle><text x="196.7" y="400.4" font-size="48" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" text-anchor="middle" fill="#4524D6">2</text></g>
+<g class="qp"><rect x="154" y="210" width="92" height="52" rx="26" fill="#FFFFFF" opacity=".92"></rect><text class="t3" x="200" y="249" font-size="38" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" text-anchor="middle" fill="#4524D6">+3</text><text class="t2" x="200" y="249" font-size="38" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" text-anchor="middle" fill="#4524D6" opacity="0">+2</text><text class="t1" x="200" y="249" font-size="38" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" text-anchor="middle" fill="#4524D6" opacity="0">+1</text></g>
+<circle class="b2" cx="0" cy="0" r="74" fill="url(#mball)"></circle>
+<g class="p2">
+<rect x="582" y="300" width="272" height="150" rx="44" fill="#120A36" stroke="#FFFFFF" stroke-width="10"></rect>
+<rect x="626" y="326" width="184" height="18" rx="9" fill="#FFFFFF" opacity=".8"></rect>
+<circle class="l2" cx="818" cy="414" r="11" fill="#2DD4BF"></circle>
+</g>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZTAxOWIyMS03YTZhLTQ0ODktYWU3MC1lNzRlNTZjOTkwZGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaE1aWtnxu0vSEpdMjrXlfsAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MWQwZGQ0Ny1iNDk5LTRiYmUtOWJlMi05MTI0NmFmZmYzMTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNodiKLm9Ehwv7S1Fa8BRSIDwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXK9j1xppC0G40XgpINb7g5udi43P3T3BHTHqRBkZMRWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaG2eWtX/yZd4HCWYI8HOW4sAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID1AIjNfkuik0PtPdRCQye+TDMZiiVuoL6P/FEYPJZPFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSsWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNlMDE5YjIxLTdhNmEtNDQ4OS1hZTcwLWU3NGU1NmM5OTBkYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUyY2U5NTUwLTNjY2YtNDZhZi1hYzIxLWE3Y2ZmZjM3YTE0N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBcr2PXGmkLQbjReCkg1vuDm52Ljc/dPcEdMepEGRkxFaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgghAwqf5C38//870CtilZp3n6UEuVcGX6F0YFVuUbVAfeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggDL0Ufr5CB7bSeJ/Omy7Lfh9cIqowIlJbCSDGja43wEF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKF1iBnp/MUK2DZx/rZoLol1yc0/PcXNKs10XS+UiDSVco+HmQ+VgpMnm84ipiE0uO9oerYI8xtiPjKUerQPOek=</c2pa:manifest></metadata></svg>
+      <div class="sticker a" aria-hidden="true"><i></i>Ready to print</div>
+      <div class="sticker b" aria-hidden="true"><i></i>2 pages printed</div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-label="Works with inkjet, laser, photo and label printers">
+  <div class="track" aria-hidden="true">
+    <div class="grp"><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b></div>
+    <div class="grp"><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b><span>Inkjet printers</span><b>•</b><span>Laser printers</span><b>•</b><span>Photo printers</span><b>•</b><span>Label printers</span><b>•</b></div>
+  </div>
+</div>
+
+<section class="how" id="how">
+  <div class="w">
+    <div>
+      <span class="kick">How it works</span>
+      <h2>Set it up once.<br>Then forget it.</h2>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">1</span><div><h3>Plug it in.</h3><p>Connect it to your Mac with a USB cable.</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><h3>Open PrintCue.</h3><p>It finds the printer and shares it on your home Wi-Fi.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><h3>Print.</h3><p>On a phone, tap Print and pick your printer. On a PC, add it once in Settings.</p></div></li>
+      </ol>
+    </div>
+    <div class="phone" role="img" aria-label="iPhone Print Options screen with the home printer selected">
+      <div class="scr" aria-hidden="true">
+        <div class="ptop"><span>Cancel</span><b>Print Options</b><em>Print</em></div>
+        <div class="prow"><span>Printer</span><b><i></i>Home Printer</b></div>
+        <div class="prow"><span>Copies</span><b>1</b></div>
+        <div class="prow l"><span>Paper</span><b>Letter</b></div>
+        <div class="pprev"><div><s class="h"></s><s></s><s></s><s></s><s></s></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prints" id="print">
+  <div class="w">
+    <div class="head">
+      <span class="kick">What you can print</span>
+      <h2>Anything your phone can print.</h2>
+      <p class="big">If an app has a Print button, PrintCue can send it to your printer.</p>
+    </div>
+    <div class="bento">
+      <div class="cell photo">
+        <div class="art" aria-hidden="true"><div class="pics"><i></i><i></i><i></i></div></div>
+        <h3>Photos</h3>
+        <p>Straight from your camera roll, on real photo paper.</p>
+      </div>
+      <div class="cell">
+        <div class="art" aria-hidden="true"><div class="doc"><s></s><s></s><s></s><s></s><s></s></div></div>
+        <h3>Homework</h3>
+        <p>PDFs and docs from Files or Mail.</p>
+      </div>
+      <div class="cell">
+        <div class="art" aria-hidden="true"><div class="tix"></div></div>
+        <h3>Tickets</h3>
+        <p>Boarding passes and event tickets.</p>
+      </div>
+      <div class="cell">
+        <div class="art" aria-hidden="true"><div class="doc" style="transform:rotate(3deg)"><s></s><s></s><s></s><s></s></div></div>
+        <h3>Recipes</h3>
+        <p>Right from Safari.</p>
+      </div>
+      <div class="cell">
+        <div class="art" aria-hidden="true"><div class="doc" style="transform:rotate(-2deg)"><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+        <h3>Forms</h3>
+        <p>School forms, receipts, anything you need on paper.</p>
+      </div>
+      <div class="cell label">
+        <div class="art" aria-hidden="true"><div class="lab"><s></s><s></s><s></s><s></s></div></div>
+        <div class="t">
+          <span class="tag">Bonus</span>
+          <h3>Sell online? Print shipping labels.</h3>
+          <p>Plug in a 4x6 label printer and print labels from your phone. <a href="#labels" style="color:var(--teal)">Barcodes come out sharp.</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scan" id="labels">
+  <div class="w">
+    <div class="head">
+      <span class="kick">Shipping labels</span>
+      <h2>Barcodes that scan.<br>Every time.</h2>
+      <p class="big">Label printers can turn a blurry barcode into a smudge. PrintCue fixes it before it prints, and checks it still reads the same.</p>
+    </div>
+    <div class="ba">
+      <figure class="lab-card"><span class="side">Without PrintCue</span><div class="paperl"><svg class="bc blur" viewBox="0 0 302 110" aria-hidden="true"><defs><filter id="bcblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3 0"/><feComponentTransfer><feFuncA type="linear" slope="1.5"/></feComponentTransfer></filter><filter id="numblur" x="-5%" y="-30%" width="110%" height="160%"><feMorphology operator="dilate" radius="0.4"/></filter></defs><g fill="#0E0C18" filter="url(#bcblur)"><rect x="0" y="0" width="3" height="90"/><rect x="5" y="0" width="4" height="90"/><rect x="13" y="0" width="2" height="90"/><rect x="17" y="0" width="6" height="90"/><rect x="25" y="0" width="3" height="90"/><rect x="32" y="0" width="2" height="90"/><rect x="38" y="0" width="2" height="90"/><rect x="42" y="0" width="2" height="90"/><rect x="47" y="0" width="4" height="90"/><rect x="53" y="0" width="2" height="90"/><rect x="57" y="0" width="6" height="90"/><rect x="66" y="0" width="2" height="90"/><rect x="72" y="0" width="2" height="90"/><rect x="76" y="0" width="6" height="90"/><rect x="84" y="0" width="6" height="90"/><rect x="94" y="0" width="4" height="90"/><rect x="100" y="0" width="2" height="90"/><rect x="104" y="0" width="6" height="90"/><rect x="112" y="0" width="3" height="90"/><rect x="118" y="0" width="2" height="90"/><rect x="124" y="0" width="2" height="90"/><rect x="130" y="0" width="3" height="90"/><rect x="137" y="0" width="2" height="90"/><rect x="141" y="0" width="6" height="90"/><rect x="151" y="0" width="2" height="90"/><rect x="156" y="0" width="2" height="90"/><rect x="162" y="0" width="2" height="90"/><rect x="168" y="0" width="2" height="90"/><rect x="174" y="0" width="2" height="90"/><rect x="179" y="0" width="6" height="90"/><rect x="188" y="0" width="3" height="90"/><rect x="194" y="0" width="6" height="90"/><rect x="203" y="0" width="3" height="90"/><rect x="209" y="0" width="2" height="90"/><rect x="213" y="0" width="2" height="90"/><rect x="217" y="0" width="6" height="90"/><rect x="226" y="0" width="6" height="90"/><rect x="235" y="0" width="3" height="90"/><rect x="242" y="0" width="4" height="90"/><rect x="249" y="0" width="6" height="90"/><rect x="257" y="0" width="2" height="90"/><rect x="263" y="0" width="4" height="90"/><rect x="269" y="0" width="3" height="90"/><rect x="274" y="0" width="4" height="90"/><rect x="281" y="0" width="2" height="90"/><rect x="287" y="0" width="2" height="90"/><rect x="293" y="0" width="6" height="90"/></g><text x="151.0" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0E0C18" stroke="#0E0C18" stroke-width="1.2" stroke-linejoin="round" letter-spacing="-0.2" filter="url(#numblur)">1Z 999 AA1 01 2345 6784</text></svg></div><figcaption><span class="chip bad">Won&#39;t scan</span></figcaption></figure>
+      <div class="arrow" aria-hidden="true">→</div>
+      <figure class="lab-card"><span class="side">With PrintCue</span><div class="paperl"><svg class="bc sharp" viewBox="0 0 302 110" aria-hidden="true"><g fill="#0E0C18" ><rect x="0" y="0" width="3" height="90"/><rect x="5" y="0" width="4" height="90"/><rect x="13" y="0" width="2" height="90"/><rect x="17" y="0" width="6" height="90"/><rect x="25" y="0" width="3" height="90"/><rect x="32" y="0" width="2" height="90"/><rect x="38" y="0" width="2" height="90"/><rect x="42" y="0" width="2" height="90"/><rect x="47" y="0" width="4" height="90"/><rect x="53" y="0" width="2" height="90"/><rect x="57" y="0" width="6" height="90"/><rect x="66" y="0" width="2" height="90"/><rect x="72" y="0" width="2" height="90"/><rect x="76" y="0" width="6" height="90"/><rect x="84" y="0" width="6" height="90"/><rect x="94" y="0" width="4" height="90"/><rect x="100" y="0" width="2" height="90"/><rect x="104" y="0" width="6" height="90"/><rect x="112" y="0" width="3" height="90"/><rect x="118" y="0" width="2" height="90"/><rect x="124" y="0" width="2" height="90"/><rect x="130" y="0" width="3" height="90"/><rect x="137" y="0" width="2" height="90"/><rect x="141" y="0" width="6" height="90"/><rect x="151" y="0" width="2" height="90"/><rect x="156" y="0" width="2" height="90"/><rect x="162" y="0" width="2" height="90"/><rect x="168" y="0" width="2" height="90"/><rect x="174" y="0" width="2" height="90"/><rect x="179" y="0" width="6" height="90"/><rect x="188" y="0" width="3" height="90"/><rect x="194" y="0" width="6" height="90"/><rect x="203" y="0" width="3" height="90"/><rect x="209" y="0" width="2" height="90"/><rect x="213" y="0" width="2" height="90"/><rect x="217" y="0" width="6" height="90"/><rect x="226" y="0" width="6" height="90"/><rect x="235" y="0" width="3" height="90"/><rect x="242" y="0" width="4" height="90"/><rect x="249" y="0" width="6" height="90"/><rect x="257" y="0" width="2" height="90"/><rect x="263" y="0" width="4" height="90"/><rect x="269" y="0" width="3" height="90"/><rect x="274" y="0" width="4" height="90"/><rect x="281" y="0" width="2" height="90"/><rect x="287" y="0" width="2" height="90"/><rect x="293" y="0" width="6" height="90"/></g><text x="151.0" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#0E0C18" >1Z 999 AA1 01 2345 6784</text></svg></div><figcaption><span class="chip good">Scans</span></figcaption></figure>
+    </div>
+    <p class="small" style="text-align:center;margin-top:22px">Works automatically. Nothing to turn on.</p>
+  </div>
+</section>
+
+<section class="paper" id="paper">
+  <div class="w">
+    <div class="head">
+      <span class="kick">Paper sizes</span>
+      <h2>The right paper size.<br>Every time.</h2>
+      <p class="big">PrintCue knows what your printer can handle, so you only see the sizes that fit.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Printer type">
+      <button role="tab" id="t-inkjet" aria-selected="true" aria-controls="sizes" data-k="inkjet">Inkjet</button>
+      <button role="tab" id="t-laser" aria-selected="false" aria-controls="sizes" data-k="laser" tabindex="-1">Laser</button>
+      <button role="tab" id="t-photo" aria-selected="false" aria-controls="sizes" data-k="photo" tabindex="-1">Photo</button>
+      <button role="tab" id="t-label" aria-selected="false" aria-controls="sizes" data-k="label" tabindex="-1">Label</button>
+    </div>
+    <div class="board" id="sizes" role="tabpanel" aria-labelledby="t-inkjet" aria-live="polite">
+      <p class="found"><i></i><span id="found">Inkjet printer found</span></p>
+      <div class="tiles" id="tiles"></div>
+      <p class="no" id="no"></p>
+    </div>
+    <p class="small" style="text-align:center">Example sizes. Your printer may offer different ones.</p>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="w">
+    <div class="win" role="img" aria-label="PrintCue window showing the printer is ready and a print job that finished">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>PrintCue</span></div>
+      <div class="wb" aria-hidden="true">
+        <div class="status"><div class="orb"></div><div><b>Home Printer</b><span>Ready. Sharing on home Wi-Fi.</span></div></div>
+        <div class="feed">
+          <div class="bub"><small>9:41</small>iPhone connected.</div>
+          <div class="bub"><small>9:42</small>Printing 2 pages from iPhone...</div>
+          <div class="bub ok"><small>9:42</small>Success! 2 pages printed.</div>
+        </div>
+        <div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><b>Fix Printing</b>The printer is paused on your Mac. Click Resume to keep going.</div></div>
+      </div>
+    </div>
+    <div>
+      <span class="kick">The app</span>
+      <h2>Always know<br>what&#39;s printing.</h2>
+      <p class="big" style="margin-top:22px">See each job as it prints, and what to do if one gets stuck.</p>
+      <ul class="list">
+        <li><div><b>Fix Printing</b><span>Tells you what's wrong and how to fix it.</span></div></li>
+        <li><div><b>Lives in your menu bar</b><span>Out of the way until you need it.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="priv" id="privacy">
+  <div class="w">
+    <span class="kick">Privacy</span>
+    <h2>Your pages stay home.</h2>
+    <p class="big">They go from your device to your Mac to your printer over your home Wi-Fi, and never go online.</p>
+    <div class="flow" role="img" aria-label="iPhone to Mac to printer, over home Wi-Fi">
+      <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A994FF" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>Phone or PC</div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F2F0F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/></svg></div>Mac</div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></div>Printer</div>
+    </div>
+    <p class="offline"><s>Internet</s> &nbsp;·&nbsp; Home Wi-Fi only</p>
+    <p class="small" style="margin-top:18px">It only shares on Wi-Fi you mark as home.</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="w">
+    <div class="card">
+      <svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="bg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"/><stop offset="1" stop-color="#3517B8"/></linearGradient><radialGradient id="ball-g" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F0FA"/><stop offset="1" stop-color="#C9C2DE"/></radialGradient><filter id="blur-g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter><filter id="blur2-g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter><filter id="sh-g" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="sq-g"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg-g)"/><g clip-path="url(#sq-g)"><circle cx="300" cy="260" r="260" fill="#A994FF" opacity=".35" filter="url(#blur2-g)"/><rect x="352" y="706" width="200" height="34" rx="17" fill="#FFFFFF" opacity=".95"/><path d="M338 552 L452 688 L728 368" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 56"/><g transform="rotate(0 727.0 256.0)" opacity="1" ><path d="M676 176 H768 L802 210 V312 Q802 336 778 336 H676 Q652 336 652 312 V200 Q652 176 676 176 Z" fill="#FFFFFF" stroke="none" stroke-width="6"/><path d="M768 176 V196 Q768 210 782 210 H802" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="6"/><rect x="674" y="226" width="92" height="18" rx="9" fill="#6A45FF" opacity="0.55"/><rect x="674" y="270" width="55.199999999999996" height="18" rx="9" fill="#6A45FF" opacity="0.55"/></g><rect x="582" y="300" width="272" height="150" rx="44" fill="#120A36" stroke="#FFFFFF" stroke-width="10"/><rect x="626" y="326" width="184" height="18" rx="9" fill="#FFFFFF" opacity=".8"/><circle cx="818" cy="414" r="11" fill="#2DD4BF"/><circle cx="290" cy="494" r="74" fill="url(#ball-g)"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZWQ4ZGJiMS0zNWYzLTRlYWItYTBmMS04YWNkOGFhODNmNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOCaV5X8u7SGEiCWNxGT6e8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNTU2YzNhMy1jMjU2LTQ5MmEtYWQ2Ni02Y2I1NTI2ZTk1NzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSLisb2LEimAr0vtS55+viwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghfoZpKReIQHhqjAfGErfk7wSf+dxHpX9P8CYSAa12eqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLh3p3dhB9XeA5JBOAuyzTkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICsWNdwofnpDo/fwN0BQfjCDmBy73uU6j/s7NXnFX3/MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQhqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZlZDhkYmIxLTM1ZjMtNGVhYi1hMGYxLThhY2Q4YWE4M2Y0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY3YzEyY2QzLTgwMWItNGEzZi1iMjQ3LTQwODQyYjc1ZjA1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCF+hmkpF4hAeGqMB8YSt+TvBJ/53Eelf0/wJhIBrXZ6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggj27l5Ub/Y+ErshlG01WQ4hokGW4uxp0W52gxuSDaacqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRcISvmvQxy2gd11iXp5uuE8iZ3XqOgbTCPxFmwJZ+at0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP++rPWKOaqdwX/ltvWfRHPyUeSb6G6iWEvFWuh2oBvicRJ+4Pf4/G92KC2WiMtNrak59abH/kXqYJA9AeiXK08=</c2pa:manifest></metadata></svg>
+      <h2>Buy it once.<br>It's yours.</h2>
+      <p class="big">Try it free first. After that it's one price, with no subscription.</p>
+      <div class="price"><b>$9.99</b><span>One time. No subscription.</span></div>
+      <div class="cta">
+        <a class="btn p" href="#get" id="dl">Download for Mac</a>
+        <a class="btn g" href="#faq">Questions?</a>
+      </div>
+      <p class="small">Works on macOS Golden Gate, and on macOS 14 Sonoma or later. Your Mac has to be on and awake to print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="w">
+    <div>
+      <span class="kick">FAQ</span>
+      <h2>Questions? Answers.</h2>
+    </div>
+    <div>
+      <details><summary>Why doesn't my USB printer show up on my phone already?</summary><p>Phones and PCs print to printers on your Wi-Fi. A USB printer isn't on Wi-Fi, so PrintCue shares it for you.</p></details>
+      <details><summary>My printer already has Wi-Fi. Do I need this?</summary><p>If it already shows up on your phone or PC, you're set. PrintCue is for printers that only have USB.</p></details>
+      <details><summary>Does my Mac need to stay on?</summary><p>Yes. Your Mac needs to be on and awake, with the printer plugged in.</p></details>
+      <details><summary>Will it work with my printer?</summary><p>If your Mac can print to it over USB, it should. Try it free first to be sure.</p></details>
+      <details><summary>Will my shipping labels scan?</summary><p>Yes. Label printers can blur a low-quality barcode. PrintCue sharpens the label before it prints and checks that the barcode still reads the same.</p></details>
+      <details><summary>Can I print photos?</summary><p>Yes. Your phone gets the photo ready and PrintCue sends it to the printer.</p></details>
+      <details><summary>Do I need an app on my phone?</summary><p>No. iPhone and Android both have a Print button built in. On a Windows PC, you add the printer once in Settings.</p></details>
+      <details><summary>Which Mac do I need?</summary><p>Any Mac on macOS 14 Sonoma or later, including the new macOS Golden Gate.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:support@printcue.app" style="color:var(--teal)">support@printcue.app</a>.</p></details>
+      <details><summary>How much does it cost?</summary><p>$9.99, paid once after a free trial. No subscription.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="bg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"/><stop offset="1" stop-color="#3517B8"/></linearGradient><radialGradient id="ball-f" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F0FA"/><stop offset="1" stop-color="#C9C2DE"/></radialGradient><filter id="blur-f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter><filter id="blur2-f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter><filter id="sh-f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="sq-f"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg-f)"/><g clip-path="url(#sq-f)"><circle cx="300" cy="260" r="260" fill="#A994FF" opacity=".35" filter="url(#blur2-f)"/><rect x="352" y="706" width="200" height="34" rx="17" fill="#FFFFFF" opacity=".95"/><path d="M338 552 L452 688 L728 368" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 56"/><g transform="rotate(0 727.0 256.0)" opacity="1" ><path d="M676 176 H768 L802 210 V312 Q802 336 778 336 H676 Q652 336 652 312 V200 Q652 176 676 176 Z" fill="#FFFFFF" stroke="none" stroke-width="6"/><path d="M768 176 V196 Q768 210 782 210 H802" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="6"/><rect x="674" y="226" width="92" height="18" rx="9" fill="#6A45FF" opacity="0.55"/><rect x="674" y="270" width="55.199999999999996" height="18" rx="9" fill="#6A45FF" opacity="0.55"/></g><rect x="582" y="300" width="272" height="150" rx="44" fill="#120A36" stroke="#FFFFFF" stroke-width="10"/><rect x="626" y="326" width="184" height="18" rx="9" fill="#FFFFFF" opacity=".8"/><circle cx="818" cy="414" r="11" fill="#2DD4BF"/><circle cx="290" cy="494" r="74" fill="url(#ball-f)"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZWQ4ZGJiMS0zNWYzLTRlYWItYTBmMS04YWNkOGFhODNmNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOCaV5X8u7SGEiCWNxGT6e8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNTU2YzNhMy1jMjU2LTQ5MmEtYWQ2Ni02Y2I1NTI2ZTk1NzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSLisb2LEimAr0vtS55+viwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghfoZpKReIQHhqjAfGErfk7wSf+dxHpX9P8CYSAa12eqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLh3p3dhB9XeA5JBOAuyzTkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICsWNdwofnpDo/fwN0BQfjCDmBy73uU6j/s7NXnFX3/MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQhqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZlZDhkYmIxLTM1ZjMtNGVhYi1hMGYxLThhY2Q4YWE4M2Y0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY3YzEyY2QzLTgwMWItNGEzZi1iMjQ3LTQwODQyYjc1ZjA1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCF+hmkpF4hAeGqMB8YSt+TvBJ/53Eelf0/wJhIBrXZ6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggj27l5Ub/Y+ErshlG01WQ4hokGW4uxp0W52gxuSDaacqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRcISvmvQxy2gd11iXp5uuE8iZ3XqOgbTCPxFmwJZ+at0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP++rPWKOaqdwX/ltvWfRHPyUeSb6G6iWEvFWuh2oBvicRJ+4Pf4/G92KC2WiMtNrak59abH/kXqYJA9AeiXK08=</c2pa:manifest></metadata></svg>PrintCue</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:support@printcue.app">support@printcue.app</a>
+    </div>
+    <span>&copy; 2026 PrintCue. Made for Mac. AirPrint, iPhone, iPad and Mac are trademarks of Apple Inc. Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation. PrintCue is not made or endorsed by Apple, Google or Microsoft.</span>
+  </div>
+</footer>
+
+<script>{
+const sizes={
+  inkjet:{name:"Inkjet printer found",no:"",list:[["Letter",8.5,11],["Legal",8.5,14],["4x6 photo",4,6],["5x7 photo",5,7],["Envelope",9.5,4.125]]},
+  laser:{name:"Laser printer found",no:"",list:[["Letter",8.5,11],["Legal",8.5,14],["A4",8.27,11.69],["Envelope",9.5,4.125]]},
+  photo:{name:"Photo printer found",no:"",list:[["4x6",4,6],["5x7",5,7],["Square",5,5]]},
+  label:{name:"Label printer found",no:"Letter isn't offered. A label printer can't print it.",list:[["4x6 label",4,6],["2x1 label",2,1]]}
+};
+const tiles=document.getElementById("tiles"),found=document.getElementById("found"),no=document.getElementById("no"),panel=document.getElementById("sizes");
+const tabs=[...document.querySelectorAll('.seg [role="tab"]')];
+const px=7.5;
+function show(k){
+  const d=sizes[k];
+  found.textContent=d.name;
+  no.textContent=d.no;
+  no.hidden=!d.no;
+  tiles.innerHTML="";
+  d.list.forEach(function(s,i){
+    const t=document.createElement("div");
+    t.className="tile";
+    t.style.animationDelay=(i*50)+"ms";
+    const sh=document.createElement("div");sh.className="sh";
+    const p=document.createElement("i");
+    p.style.width=Math.round(s[1]*px)+"px";p.style.height=Math.round(s[2]*px)+"px";
+    sh.appendChild(p);
+    const b=document.createElement("b");b.textContent=s[0];
+    const sp=document.createElement("span");sp.textContent=s[1]+" x "+s[2]+" in";
+    if(s[0]==="A4")sp.textContent="210 x 297 mm";
+    if(s[0]==="Envelope")sp.textContent="No. 10";
+    t.append(sh,b,sp);
+    tiles.appendChild(t);
+  });
+}
+function select(btn,focus){
+  tabs.forEach(function(b){const on=b===btn;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;});
+  panel.setAttribute("aria-labelledby",btn.id);
+  show(btn.dataset.k);
+  if(focus)btn.focus();
+}
+tabs.forEach(function(b,i){
+  b.addEventListener("click",function(){select(b,false);});
+  b.addEventListener("keydown",function(e){
+    let j=null;
+    if(e.key==="ArrowRight")j=(i+1)%tabs.length;
+    else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home")j=0;
+    else if(e.key==="End")j=tabs.length-1;
+    if(j!==null){e.preventDefault();select(tabs[j],true);}
+  });
+});
+show("inkjet");
+const dl=document.getElementById("dl");
+const dlText=dl.textContent;let dlT;
+dl.addEventListener("click",function(e){e.preventDefault();dl.textContent="Coming soon";dl.setAttribute("aria-live","polite");clearTimeout(dlT);dlT=setTimeout(function(){dl.textContent=dlText;},2500);});
+}</script>
+</body>
+</html>
