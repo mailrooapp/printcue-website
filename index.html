@@ -115,23 +115,25 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .cell p{font-size:15.5px}
 .cell .art{flex:1;display:grid;place-items:center;margin-bottom:16px}
 .cell.photo{grid-column:span 2;grid-row:span 2;background:radial-gradient(70% 60% at 50% 30%,#6A45FF44,transparent 70%),var(--bg2)}
-.cell.label{grid-column:span 2;background:linear-gradient(135deg,var(--deep),#1c1340);border-color:#6A45FF66}
+.cell.label{grid-column:1/-1;background:linear-gradient(135deg,var(--deep),#1c1340);border-color:#6A45FF66}
 .tag{align-self:flex-start;font:600 12px/1 Inter;letter-spacing:.06em;text-transform:uppercase;color:#0E0C18;background:var(--teal);border-radius:999px;padding:6px 10px;margin-bottom:6px}
 .pics{position:relative;width:min(300px,90%);aspect-ratio:1.2}
 .pics i{position:absolute;width:56%;aspect-ratio:4/3;border-radius:6px;border:7px solid #F3F0FA;box-shadow:0 26px 50px -16px #000}
 .pics i:nth-child(1){left:0;top:18%;transform:rotate(-8deg);background:linear-gradient(160deg,#FFB86B,#FF6B9A 55%,#6A45FF)}
 .pics i:nth-child(2){right:0;top:6%;transform:rotate(6deg);background:linear-gradient(200deg,#2DD4BF,#1b6c8f 60%,#120A36)}
 .pics i:nth-child(3){left:22%;bottom:0;transform:rotate(-1deg);background:radial-gradient(circle at 70% 30%,#FFE08A 12%,transparent 13%),linear-gradient(180deg,#7CC6FF,#A994FF 70%,#3a7a54 71%)}
-.doc{width:62px;aspect-ratio:8.5/11;background:#F3F0FA;border-radius:4px;padding:9px 8px;display:grid;gap:5px;align-content:start;box-shadow:0 18px 30px -12px #000;transform:rotate(-4deg)}
-.doc s{display:block;height:4px;border-radius:2px;background:#C9C2DE}.doc s:first-child{background:var(--vi);width:60%}
+.ico{width:66px;height:auto;filter:drop-shadow(0 16px 14px #000a)}
+.ico.wide{width:104px}
+.lab.slip{transform:rotate(4deg)}
+.lab.slip s:nth-child(3){background:repeating-linear-gradient(180deg,#C9C2DE 0 4px,transparent 4px 10px)}
 .tix{width:110px;height:52px;background:#F3F0FA;border-radius:8px;position:relative;transform:rotate(5deg);box-shadow:0 18px 30px -12px #000;background-image:linear-gradient(90deg,transparent 70%,#C9C2DE 70%,#C9C2DE 71%,transparent 71%)}
 .tix::after{content:"";position:absolute;left:12px;top:14px;width:52px;height:6px;border-radius:3px;background:var(--teal);box-shadow:0 12px 0 #C9C2DE}
 .lab{width:84px;aspect-ratio:4/6;background:#F3F0FA;border-radius:5px;padding:9px;display:grid;grid-template-rows:6px 6px 1fr 5px;gap:6px;transform:rotate(-5deg);box-shadow:0 20px 40px -14px #000}
 .lab s{display:block;background:#4a4858;border-radius:2px}.lab s:nth-child(2){width:65%;background:#9a96ad}
 .lab s:nth-child(3){background:repeating-linear-gradient(90deg,#0E0C18 0 2px,transparent 2px 4px,#0E0C18 4px 6px,transparent 6px 9px)}
 .cell.label{flex-direction:row;align-items:center;gap:24px}
-.cell.label .art{flex:none;margin:0}
-.cell.label div.t{display:flex;flex-direction:column;gap:6px}
+.cell.label .art{flex:none;margin:0;display:flex;align-items:center;gap:14px}
+.cell.label div.t{display:flex;flex-direction:column;gap:6px;max-width:36em}
 @media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.cell.photo{grid-row:span 1;min-height:340px}}
 @media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.cell.photo,.cell.label{grid-column:auto}.cell.label{flex-direction:column;align-items:flex-start}}
 
@@ -206,7 +208,9 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .wire{width:clamp(28px,7vw,90px);height:2px;background:repeating-linear-gradient(90deg,var(--vi2) 0 8px,transparent 8px 14px);background-size:28px 2px;animation:flow 1s linear infinite}
 @keyframes flow{to{background-position:28px 0}}
 .offline{display:inline-flex;align-items:center;gap:10px;margin-top:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--mute)}
-.offline s{color:#ff9a9a;text-decoration-thickness:2px}
+.offline i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);flex:none}
+.pfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:48px}
+.pfacts .offline{margin-top:0;color:var(--soft)}
 @media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr);gap:8px}.wire{width:2px;height:36px;justify-self:center;background:repeating-linear-gradient(180deg,var(--vi2) 0 8px,transparent 8px 14px);animation:none}}
 
 /* get */
@@ -244,6 +248,117 @@ footer a:hover{color:#fff}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* sellers */
+.ship{background:radial-gradient(60% 50% at 50% 0%,#6A45FF22,transparent 70%)}
+.ship .head{margin:0 auto 56px;text-align:center}
+.ship .head .big{margin-left:auto;margin-right:auto}
+.crop{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
+.crop .cap{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font:600 13px Inter;color:var(--mute)}
+.sheet{position:relative;width:min(230px,52vw);aspect-ratio:8.5/11;background:#fff;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 40px 80px -30px #000}
+.sheet s{display:block;height:7px;border-radius:4px;background:#E4E1EE;text-decoration:none}
+.sheet s.sh{width:60%}
+.sheet .cut{width:52%;aspect-ratio:4/6;border:2px dashed var(--teal);border-radius:6px;padding:4px;margin-bottom:6px;box-shadow:0 0 0 6px #2DD4BF22}
+.mini{height:100%;border:1px solid #0E0C18;border-radius:3px;padding:5px;display:flex;flex-direction:column;gap:4px}
+.mini b{display:block;height:4px;border-radius:2px;background:#0E0C18;width:70%}
+.mini .bars{margin-top:auto;height:26%}
+.bars{display:flex;gap:2px;align-items:stretch}
+.bars i{display:block;background:#0E0C18;flex:none}
+.mini .bars i{transform:scaleX(.5);transform-origin:left;margin-right:-1px}
+.go{font:600 40px "Space Grotesk";color:var(--vi2)}
+.outs{display:flex;align-items:flex-end;gap:18px}
+.four,.slip{position:relative;background:#fff;border-radius:8px;display:flex;flex-direction:column;gap:8px;box-shadow:0 40px 80px -30px #000,0 0 0 3px #6A45FF}
+.four{width:min(150px,36vw);aspect-ratio:4/6;padding:12px}
+.four b,.slip b{display:block;height:7px;border-radius:4px;background:#0E0C18;width:75%}
+.four b.sh,.slip b.sh{width:45%;background:#9C98B3}
+.four .bars{height:30%;margin-top:auto;overflow:hidden}
+.slip{width:min(110px,28vw);aspect-ratio:4/6;padding:10px;box-shadow:0 40px 80px -30px #000,0 0 0 2px var(--line)}
+.slip b{height:5px;background:#C9C6D6}
+.slip b.sh{background:#E4E1EE}
+.from{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 16px;margin-top:72px}
+.from>span{font:600 14px Inter;color:var(--mute)}
+.from ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.from li{font:600 15px "Space Grotesk";padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#15122A}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:72px}
+.f{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px}
+.f p{font-size:15.5px;color:var(--soft)}
+.f.wide{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.f .ft{display:flex;flex-direction:column;gap:8px}
+.f.log{background:linear-gradient(135deg,var(--deep),#1c1340);border-color:#6A45FF66}
+.tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.5px;background:#0E0C18}
+.tr{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.tr.th{font:600 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr span:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.route{display:grid;justify-items:center;gap:6px}
+.route .one{font:600 16px "Space Grotesk";padding:10px 18px;border-radius:999px;background:var(--vi);color:#fff;box-shadow:0 14px 44px -10px #6A45FFcc}
+.route .split{position:relative;width:62%;height:34px;border:2px solid var(--vi2);border-bottom:0;border-radius:14px 14px 0 0;margin-top:10px}
+.route .split::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:12px;background:var(--vi2)}
+.route .two{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.route .two span{text-align:center;font:600 14px Inter;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:#0E0C18}
+.route .two span:first-child{border-color:#2DD4BF88;color:#99F6E4}
+.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:clamp(24px,4vw,48px)}
+.more div{background:var(--bg2);padding:24px 26px}
+.more b{display:block;font:600 18px "Space Grotesk";margin-bottom:6px}
+.more span{color:var(--soft);font-size:15.5px}
+@media(max-width:980px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.more{grid-template-columns:minmax(0,1fr)}.go{transform:rotate(90deg)}.crop{flex-direction:column;gap:48px}}
+
+.f.big{gap:24px;padding:32px}
+.f.big .tbl,.f.big .stack{margin-top:auto}
+.stack{position:relative;height:176px;display:flex;justify-content:center;align-items:flex-end}
+.stack span{position:absolute;bottom:0;width:96px;aspect-ratio:4/6;background:#fff;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;transform-origin:50% 100%;box-shadow:0 20px 40px -18px #000}
+.stack span:nth-child(1){transform:translateX(-54px) rotate(-8deg);opacity:.5}
+.stack span:nth-child(2){transform:translateX(54px) rotate(8deg);opacity:.7}
+.stack span:nth-child(3){box-shadow:0 0 0 3px var(--vi),0 24px 48px -16px #000}
+.stack b{display:block;height:6px;border-radius:3px;background:#0E0C18;width:75%}
+.stack b.sh{width:45%;background:#9C98B3}
+.stack i{display:block;margin-top:auto;height:28%;background:repeating-linear-gradient(90deg,#0E0C18 0 2px,transparent 2px 4px,#0E0C18 4px 5px,transparent 5px 8px)}
+.stack em{position:absolute;top:0;right:0;font:600 13px/1 Inter;font-style:normal;color:var(--teal);border:1px solid #2DD4BF66;border-radius:999px;padding:7px 11px}
+.feat-list{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.feat-list li{background:var(--bg2);padding:24px 26px;display:flex;flex-direction:column;gap:6px}
+.feat-list h3{font-size:19px}
+.feat-list p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:1060px){.feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.feat-list{grid-template-columns:minmax(0,1fr)}.f.big{padding:24px}}
+
+/* label layouts */
+.labs{margin-top:8px}
+.lab-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lab-tabs button{font:600 15px "Space Grotesk";color:var(--ink);padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#15122A;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.lab-tabs button:hover{border-color:var(--vi2)}
+.lab-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#0E0C18}
+.lab-tabs button:focus-visible{outline:2px solid var(--vi2);outline-offset:3px}
+.lab-stage{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);margin-top:44px;min-height:340px}
+.lab-stage figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lab-stage figcaption{font:600 13px Inter;color:var(--mute);text-align:center}
+#labsheet svg{display:block;height:300px;width:auto;max-width:100%;filter:drop-shadow(0 30px 40px #0009)}
+#labouts{display:flex;gap:12px;align-items:flex-end}
+#labouts svg{display:block;height:210px;width:auto;filter:drop-shadow(0 24px 34px #0009)}
+#labouts svg.slipo{height:150px}
+.lab-note{text-align:center;color:var(--soft);font-size:16.5px;max-width:34em;margin:28px auto 0;min-height:2.6em}
+.hl{fill:none;stroke:var(--teal);stroke-width:1.4;stroke-dasharray:3 2}
+.lab-stage.in .hl{animation:hl 1.2s ease-out}
+.lab-stage.in #labouts svg{animation:pop .6s .35s ease-out both}
+@keyframes hl{from{stroke-dashoffset:20;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lab-stage.in .hl,.lab-stage.in #labouts svg{animation:none}}
+@media(max-width:640px){.lab-stage{flex-direction:column;gap:20px;min-height:0}#labsheet svg{height:250px}#labouts svg{height:170px}#labouts svg.slipo{height:120px}}
+
+/* scroll story */
+.story{height:400vh;position:relative;margin:0 0 40px}
+.story-pin .head{margin:0 auto 6px}
+.story-pin{position:sticky;top:70px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0}
+.story-svg{width:100%;max-width:1280px;height:auto;display:block;overflow:visible}
+.story-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1280px;width:100%}
+.story-steps li{color:var(--mute);font-size:15.5px;border-top:2px solid var(--line);padding-top:12px;transition:color .3s,border-color .3s}
+.story-steps li b{display:block;font:600 18px "Space Grotesk";color:var(--mute);transition:color .3s}
+.story-steps li.on{color:var(--soft);border-color:var(--teal)}
+.story-steps li.on b{color:var(--ink)}
+@media(max-width:699px){.story{height:auto}.story-pin{position:static;gap:22px}.story-steps{display:none}}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.story-pin{position:static;height:auto;padding:20px 0}}
 </style>
 </head>
 <body>
@@ -254,6 +369,7 @@ footer a:hover{color:#fff}
     <ul>
       <li><a href="#how">How it works</a></li>
       <li><a href="#print">What you can print</a></li>
+      <li><a href="#sellers">For sellers</a></li>
       <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -443,12 +559,12 @@ footer a:hover{color:#fff}
       <div class="cell photo">
         <div class="art" aria-hidden="true"><div class="pics"><i></i><i></i><i></i></div></div>
         <h3>Photos</h3>
-        <p>Straight from your camera roll, on real photo paper.</p>
+        <p>Straight from your camera roll. Pick the paper size on your phone.</p>
       </div>
       <div class="cell">
-        <div class="art" aria-hidden="true"><div class="doc"><s></s><s></s><s></s><s></s><s></s></div></div>
+        <div class="art" aria-hidden="true"><svg class="ico" viewBox="0 0 64 82"><g transform="rotate(-4 32 41)"><rect x="4" y="3" width="56" height="76" rx="4" fill="#F3F0FA"/><path d="M4 24h56M4 34h56M4 44h56M4 54h56M4 64h56" stroke="#B9CCF2" stroke-width="1.4"/><path d="M17 3v76" stroke="#FF8FB1" stroke-width="1.6"/><circle cx="10" cy="20" r="2.2" fill="#15122A"/><circle cx="10" cy="41" r="2.2" fill="#15122A"/><circle cx="10" cy="62" r="2.2" fill="#15122A"/><path d="M23 19c3-5 5-5 7 0s4 5 7 0 4-5 7 0" fill="none" stroke="#6A45FF" stroke-width="2" stroke-linecap="round"/></g></svg></div>
         <h3>Homework</h3>
-        <p>PDFs and docs from Files or Mail.</p>
+        <p>Essays and worksheets from Files or Mail.</p>
       </div>
       <div class="cell">
         <div class="art" aria-hidden="true"><div class="tix"></div></div>
@@ -456,21 +572,21 @@ footer a:hover{color:#fff}
         <p>Boarding passes and event tickets.</p>
       </div>
       <div class="cell">
-        <div class="art" aria-hidden="true"><div class="doc" style="transform:rotate(3deg)"><s></s><s></s><s></s><s></s></div></div>
+        <div class="art" aria-hidden="true"><svg class="ico wide" viewBox="0 0 100 70"><g transform="rotate(4 50 35)"><rect x="4" y="6" width="92" height="58" rx="6" fill="#F3F0FA"/><rect x="12" y="14" width="30" height="26" rx="4" fill="#FFB86B"/><circle cx="31" cy="23" r="5" fill="#FF6B9A"/><rect x="50" y="16" width="36" height="5" rx="2.5" fill="#6A45FF"/><rect x="50" y="27" width="30" height="4" rx="2" fill="#C9C2DE"/><rect x="50" y="36" width="24" height="4" rx="2" fill="#C9C2DE"/><rect x="12" y="48" width="74" height="4" rx="2" fill="#C9C2DE"/><rect x="12" y="56" width="50" height="4" rx="2" fill="#C9C2DE"/></g></svg></div>
         <h3>Recipes</h3>
-        <p>Right from Safari.</p>
+        <p>From any recipe site in Safari.</p>
       </div>
       <div class="cell">
-        <div class="art" aria-hidden="true"><div class="doc" style="transform:rotate(-2deg)"><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+        <div class="art" aria-hidden="true"><svg class="ico" viewBox="0 0 64 82"><g transform="rotate(-2 32 41)"><rect x="4" y="3" width="56" height="76" rx="4" fill="#F3F0FA"/><rect x="12" y="12" width="26" height="5" rx="2.5" fill="#6A45FF"/><rect x="12" y="25" width="7" height="7" rx="1.5" fill="none" stroke="#8D87A6" stroke-width="1.6"/><path d="M13.8 28.6l2.1 2.1 3.4-4.2" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="23" y="27" width="28" height="3.5" rx="1.75" fill="#C9C2DE"/><rect x="12" y="37" width="7" height="7" rx="1.5" fill="none" stroke="#8D87A6" stroke-width="1.6"/><rect x="23" y="39" width="22" height="3.5" rx="1.75" fill="#C9C2DE"/><path d="M12 66h40" stroke="#8D87A6" stroke-width="1.4"/><path d="M14 62c4-8 6-8 7-2s3 6 6-2 4-6 5 0 3 3 7-1" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/></g></svg></div>
         <h3>Forms</h3>
-        <p>School forms, receipts, anything you need on paper.</p>
+        <p>Permission slips, leases, anything you need to sign.</p>
       </div>
       <div class="cell label">
-        <div class="art" aria-hidden="true"><div class="lab"><s></s><s></s><s></s><s></s></div></div>
+        <div class="art" aria-hidden="true"><div class="lab"><s></s><s></s><s></s><s></s></div><div class="lab slip"><s></s><s></s><s></s><s></s></div></div>
         <div class="t">
-          <span class="tag">Bonus</span>
-          <h3>Sell online? Print shipping labels.</h3>
-          <p>Plug in a 4x6 label printer and print labels from your phone. <a href="#labels" style="color:var(--teal)">Barcodes come out sharp.</a></p>
+          <span class="tag">For sellers</span>
+          <h3>Shipping labels, ready for the box.</h3>
+          <p>PrintCue crops your label to 4x6 for a thermal printer like a Rollo, and prints the packing slip on its own. <a href="#labels" style="color:var(--teal)">See the label tools</a></p>
         </div>
       </div>
     </div>
@@ -490,6 +606,79 @@ footer a:hover{color:#fff}
       <figure class="lab-card"><span class="side">With PrintCue</span><div class="paperl"><svg class="bc sharp" viewBox="0 0 302 110" aria-hidden="true"><g fill="#0E0C18" ><rect x="0" y="0" width="3" height="90"/><rect x="5" y="0" width="4" height="90"/><rect x="13" y="0" width="2" height="90"/><rect x="17" y="0" width="6" height="90"/><rect x="25" y="0" width="3" height="90"/><rect x="32" y="0" width="2" height="90"/><rect x="38" y="0" width="2" height="90"/><rect x="42" y="0" width="2" height="90"/><rect x="47" y="0" width="4" height="90"/><rect x="53" y="0" width="2" height="90"/><rect x="57" y="0" width="6" height="90"/><rect x="66" y="0" width="2" height="90"/><rect x="72" y="0" width="2" height="90"/><rect x="76" y="0" width="6" height="90"/><rect x="84" y="0" width="6" height="90"/><rect x="94" y="0" width="4" height="90"/><rect x="100" y="0" width="2" height="90"/><rect x="104" y="0" width="6" height="90"/><rect x="112" y="0" width="3" height="90"/><rect x="118" y="0" width="2" height="90"/><rect x="124" y="0" width="2" height="90"/><rect x="130" y="0" width="3" height="90"/><rect x="137" y="0" width="2" height="90"/><rect x="141" y="0" width="6" height="90"/><rect x="151" y="0" width="2" height="90"/><rect x="156" y="0" width="2" height="90"/><rect x="162" y="0" width="2" height="90"/><rect x="168" y="0" width="2" height="90"/><rect x="174" y="0" width="2" height="90"/><rect x="179" y="0" width="6" height="90"/><rect x="188" y="0" width="3" height="90"/><rect x="194" y="0" width="6" height="90"/><rect x="203" y="0" width="3" height="90"/><rect x="209" y="0" width="2" height="90"/><rect x="213" y="0" width="2" height="90"/><rect x="217" y="0" width="6" height="90"/><rect x="226" y="0" width="6" height="90"/><rect x="235" y="0" width="3" height="90"/><rect x="242" y="0" width="4" height="90"/><rect x="249" y="0" width="6" height="90"/><rect x="257" y="0" width="2" height="90"/><rect x="263" y="0" width="4" height="90"/><rect x="269" y="0" width="3" height="90"/><rect x="274" y="0" width="4" height="90"/><rect x="281" y="0" width="2" height="90"/><rect x="287" y="0" width="2" height="90"/><rect x="293" y="0" width="6" height="90"/></g><text x="151.0" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#0E0C18" >1Z 999 AA1 01 2345 6784</text></svg></div><figcaption><span class="chip good">Scans</span></figcaption></figure>
     </div>
     <p class="small" style="text-align:center;margin-top:22px">Works automatically. Nothing to turn on.</p>
+  </div>
+</section>
+
+<section class="ship" id="sellers">
+  <div class="w">
+    <div class="story" id="story">
+      <div class="story-pin">
+        <div class="head">
+          <span class="kick">For sellers</span>
+          <h2>One page in.<br>Two labels out.</h2>
+          <p class="big">Buy a label anywhere. Print it to PrintCue. It finds the label on the page and prints it at 4x6, ready for the box.</p>
+        </div>
+        <svg id="storysvg" class="story-svg" role="img" aria-label="A page with a shipping label and a packing slip goes from a phone to PrintCue on a Mac or PC, which sends it to the label printer. The printer prints two separate 4x6 labels."></svg>
+        <ol class="story-steps" aria-hidden="true">
+          <li data-s="0"><b>Print from your phone.</b> One page, label and packing slip together.</li>
+          <li data-s="1"><b>PrintCue reads the page.</b> On your Mac or PC, it finds the label and the slip.</li>
+          <li data-s="2"><b>Your label printer does the rest.</b> Two 4x6s. One for the box, one to go inside.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="labs">
+      <div class="lab-tabs" role="tablist" aria-label="Where the label came from">
+        <button role="tab" aria-selected="true" data-k="usps">USPS</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="ups">UPS</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="fedex">FedEx</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="pirate">Pirate Ship</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="ebay">eBay</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="etsy">Etsy</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-k="temu">Temu</button>
+      </div>
+      <div class="lab-stage" id="labstage" role="tabpanel" aria-live="polite">
+        <figure class="lab-in"><div id="labsheet"></div><figcaption id="labincap">What you download</figcaption></figure>
+        <div class="go" aria-hidden="true">→</div>
+        <figure class="lab-out"><div id="labouts"></div><figcaption id="laboutcap">What prints</figcaption></figure>
+      </div>
+      <p class="lab-note" id="labnote"></p>
+    </div>
+    <p class="small" style="text-align:center;margin-top:10px">Example layouts with made-up details. Real sheets vary. If PrintCue isn't sure where the label is, it waits and shows you first.</p>
+
+    <div class="feats">
+      <article class="f big log">
+        <div class="ft">
+          <h3>Every label, on record.</h3>
+          <p>Each label's tracking number and store, saved. Export it all as CSV.</p>
+        </div>
+        <div class="tbl" aria-hidden="true">
+          <div class="tr th"><span>Tracking</span><span>Carrier</span><span>Store</span></div>
+          <div class="tr"><span>9400 •••• 2210</span><span>USPS</span><span>Etsy</span></div>
+          <div class="tr"><span>1Z •••• 4471</span><span>UPS</span><span>eBay</span></div>
+          <div class="tr"><span>7790 •••• 0386</span><span>FedEx</span><span>Pirate Ship</span></div>
+        </div>
+      </article>
+      <article class="f big">
+        <div class="ft">
+          <h3>A whole day in one PDF.</h3>
+          <p>Twenty labels in one file? Each one prints on its own, in order.</p>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <span></span><span></span>
+          <span><b></b><b class="sh"></b><i></i></span>
+          <em>20 of 20</em>
+        </div>
+      </article>
+      <ul class="feat-list">
+        <li><h3>Drop it in a folder.</h3><p>Pick a folder. Labels saved there print by themselves.</p></li>
+        <li><h3>Duplicate Detection</h3><p>Same tracking number? It still prints, and PrintCue lets you know.</p></li>
+        <li><h3>Before the roll runs out.</h3><p>It counts labels and warns you when the roll is low.</p></li>
+        <li><h3>Printer stuck?</h3><p>Your Mac tells you. New prints wait, then go out in order.</p></li>
+        <li><h3>From your computer, too.</h3><p>Add PrintCue as a printer on your Mac. Labels get the same cropping, slips and log.</p></li>
+        <li><h3>One printer for everything.</h3><p>Optional. Your phone sees one printer. Labels go to the label printer, the rest to paper.</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -538,23 +727,34 @@ footer a:hover{color:#fff}
         <li><div><b>Lives in your menu bar</b><span>Out of the way until you need it.</span></div></li>
       </ul>
     </div>
+    <div class="more">
+      <div><b>Print it again</b><span>Every print is saved on your Mac. Find it, print it again.</span></div>
+      <div><b>Your names</b><span>Call it Kitchen Printer. That's what your phone shows.</span></div>
+      <div><b>Passwords</b><span>Lock a printer so only people with the password can use it.</span></div>
+      <div><b>Save as PDF</b><span>Pick it from the print menu. The PDF lands on your Mac, in a folder or in Dropbox.</span></div>
+      <div><b>Logged out? Still shared.</b><span>Printers stay shared after a restart, even with no one logged in.</span></div>
+      <div><b>Same on your Mac</b><span>Send your PrintCue settings to the Mac's own printer, so prints there match.</span></div>
+    </div>
   </div>
 </section>
 
 <section class="priv" id="privacy">
   <div class="w">
     <span class="kick">Privacy</span>
-    <h2>Your pages stay home.</h2>
-    <p class="big">They go from your device to your Mac to your printer over your home Wi-Fi, and never go online.</p>
-    <div class="flow" role="img" aria-label="iPhone to Mac to printer, over home Wi-Fi">
+    <h2>What you print<br>stays home.</h2>
+    <p class="big">Prints go from your phone or PC to your Mac, then to your printer. PrintCue never sends them online.</p>
+    <div class="flow" role="img" aria-label="Phone or PC to Mac to printer, on your home network">
       <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A994FF" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>Phone or PC</div>
       <div class="wire" aria-hidden="true"></div>
       <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F2F0F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/></svg></div>Mac</div>
       <div class="wire" aria-hidden="true"></div>
       <div class="node" aria-hidden="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></div>Printer</div>
     </div>
-    <p class="offline"><s>Internet</s> &nbsp;·&nbsp; Home Wi-Fi only</p>
-    <p class="small" style="margin-top:18px">It only shares on Wi-Fi you mark as home.</p>
+    <div class="pfacts">
+      <p class="offline"><i></i>Shares only on Wi-Fi you mark as home</p>
+      <p class="offline"><i></i>Print history stays on your Mac</p>
+    </div>
+    <p class="small" style="margin-top:22px">PrintCue goes online to check your license, never with your prints. <a href="privacy/" style="color:var(--teal)">Read the privacy policy</a></p>
   </div>
 </section>
 
@@ -583,13 +783,14 @@ footer a:hover{color:#fff}
     <div>
       <details><summary>Why doesn't my USB printer show up on my phone already?</summary><p>Phones and PCs print to printers on your Wi-Fi. A USB printer isn't on Wi-Fi, so PrintCue shares it for you.</p></details>
       <details><summary>My printer already has Wi-Fi. Do I need this?</summary><p>If it already shows up on your phone or PC, you're set. PrintCue is for printers that only have USB.</p></details>
-      <details><summary>Does my Mac need to stay on?</summary><p>Yes. Your Mac needs to be on and awake, with the printer plugged in.</p></details>
+      <details><summary>Does my Mac need to stay on?</summary><p>Yes. Your Mac needs to be on and awake, with the printer plugged in. You don't need to stay logged in.</p></details>
       <details><summary>Will it work with my printer?</summary><p>If your Mac can print to it over USB, it should. Try it free first to be sure.</p></details>
       <details><summary>Will my shipping labels scan?</summary><p>Yes. Label printers can blur a low-quality barcode. PrintCue sharpens the label before it prints and checks that the barcode still reads the same.</p></details>
+      <details><summary>Which shipping labels does it work with?</summary><p>Save the label as a PDF from USPS, UPS, FedEx, Pirate Ship, eBay, Etsy, Temu or most other places. Print it to PrintCue and it comes out at 4x6.</p></details>
       <details><summary>Can I print photos?</summary><p>Yes. Your phone gets the photo ready and PrintCue sends it to the printer.</p></details>
       <details><summary>Do I need an app on my phone?</summary><p>No. iPhone and Android both have a Print button built in. On a Windows PC, you add the printer once in Settings.</p></details>
       <details><summary>Which Mac do I need?</summary><p>Any Mac on macOS 14 Sonoma or later, including the new macOS Golden Gate.</p></details>
-      <details><summary>How do I get help?</summary><p>Email <a href="mailto:support@printcue.app" style="color:var(--teal)">support@printcue.app</a>.</p></details>
+      <details><summary>How do I get help?</summary><p>Start with the <a href="help/" style="color:var(--teal)">help page</a>. Setup steps and quick fixes are there. Still stuck? Email <a href="mailto:support@printcue.app" style="color:var(--teal)">support@printcue.app</a>.</p></details>
       <details><summary>How much does it cost?</summary><p>$9.99, paid once after a free trial. No subscription.</p></details>
     </div>
   </div>
@@ -602,9 +803,11 @@ footer a:hover{color:#fff}
     <div class="links">
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
+      <a href="help/">Help</a>
+      <a href="privacy/">Privacy policy</a>
       <a href="mailto:support@printcue.app">support@printcue.app</a>
     </div>
-    <span>&copy; 2026 PrintCue. Made for Mac. AirPrint, iPhone, iPad and Mac are trademarks of Apple Inc. Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation. PrintCue is not made or endorsed by Apple, Google or Microsoft.</span>
+    <span>&copy; 2026 PrintCue. Made for Mac. AirPrint, iPhone, iPad and Mac are trademarks of Apple Inc. Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation. PrintCue is not made or endorsed by Apple, Google or Microsoft. Other product and company names are trademarks of their owners.</span>
   </div>
 </footer>
 
@@ -613,7 +816,7 @@ const sizes={
   inkjet:{name:"Inkjet printer found",no:"",list:[["Letter",8.5,11],["Legal",8.5,14],["4x6 photo",4,6],["5x7 photo",5,7],["Envelope",9.5,4.125]]},
   laser:{name:"Laser printer found",no:"",list:[["Letter",8.5,11],["Legal",8.5,14],["A4",8.27,11.69],["Envelope",9.5,4.125]]},
   photo:{name:"Photo printer found",no:"",list:[["4x6",4,6],["5x7",5,7],["Square",5,5]]},
-  label:{name:"Label printer found",no:"Letter isn't offered. A label printer can't print it.",list:[["4x6 label",4,6],["2x1 label",2,1]]}
+  label:{name:"Label printer found",no:"Letter isn't offered. A label printer can't print it.",list:[["4x6 shipping",4,6],["4x4 label",4,4],["4x3 label",4,3],["4x2 label",4,2],["3x2 label",3,2],["2.25x1.25",2.25,1.25],["2x1 label",2,1],["1x1 label",1,1]]}
 };
 const tiles=document.getElementById("tiles"),found=document.getElementById("found"),no=document.getElementById("no"),panel=document.getElementById("sizes");
 const tabs=[...document.querySelectorAll('.seg [role="tab"]')];
@@ -662,5 +865,132 @@ const dl=document.getElementById("dl");
 const dlText=dl.textContent;let dlT;
 dl.addEventListener("click",function(e){e.preventDefault();dl.textContent="Coming soon";dl.setAttribute("aria-live","polite");clearTimeout(dlT);dlT=setTimeout(function(){dl.textContent=dlText;},2500);});
 }</script>
+
+<script>{
+const W=[3,1,2,1,4,2,1,3,1,1,2,4,1,2,3,1,2,1,1,3,2,1,4,1,2];
+const bars=(x,y,w,h)=>{let t=W.reduce((a,b)=>a+b,0)*1.5,k=w/t,o='',cx=x,on=true;for(let j=0;j<W.length*1.5|0;j++){const bw=W[j%W.length]*k;if(on)o+=`<rect x="${cx.toFixed(2)}" y="${y}" width="${bw.toFixed(2)}" height="${h}"/>`;cx+=bw;on=!on;if(cx>x+w)break}return `<g fill="#0E0C18">${o}</g>`};
+const gl=(x,y,w,h=1.3,c="#C9C6D6")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`;
+// one upright 4x6 label, 40 x 60 units
+const label=name=>`<rect x="0" y="0" width="40" height="60" fill="#fff" stroke="#0E0C18" stroke-width=".6"/><rect x="0" y="0" width="40" height="9" fill="#0E0C18"/><text x="3" y="6.4" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="4.4" fill="#fff">${name}</text><rect x="31" y="1.5" width="6.5" height="6" fill="none" stroke="#fff" stroke-width=".5"/>${gl(3,12,14,1.1,"#9C98B3")}${gl(3,14.4,10,1.1,"#9C98B3")}${gl(6,19,22,1.8,"#0E0C18")}${gl(6,22.4,26,1.8,"#0E0C18")}${gl(6,25.8,17,1.8,"#0E0C18")}<rect x="0" y="30.5" width="40" height=".5" fill="#0E0C18"/>${bars(4,34,32,13)}${gl(8,49.5,24,1.3,"#0E0C18")}${gl(5,54.5,30,1,"#C9C6D6")}`;
+// place a label: x,y = top-left of the box it takes up; rot 0, 90 or -90; tilt in degrees
+const put=(name,x,y,rot=0,tilt=0,pd=1.6)=>{const bw=rot?60:40,bh=rot?40:60,cx=x+bw/2,cy=y+bh/2;return `<g transform="translate(${cx} ${cy}) rotate(${rot+tilt}) translate(-20 -30)">${label(name)}</g><rect class="hl" x="${x-pd}" y="${y-pd}" width="${bw+2*pd}" height="${bh+2*pd}" rx="1.5"/>`};
+const page=(w,h,inner)=>`<svg viewBox="-3 -3 ${w+6} ${h+6}" role="img" aria-hidden="true"><rect x="0" y="0" width="${w}" height="${h}" rx="1.5" fill="#fff"/>${inner}</svg>`;
+const lines=(x,y,n,w)=>{let o='';for(let j=0;j<n;j++)o+=gl(x,y+j*3.2,w*(j%3==2?.6:1));return o};
+const cut=y=>`<line x1="6" y1="${y}" x2="80" y2="${y}" stroke="#0E0C18" stroke-width=".4" stroke-dasharray="1.6 1.2"/><g fill="none" stroke="#0E0C18" stroke-width=".45"><circle cx="2.2" cy="${y-1.3}" r=".9"/><circle cx="2.2" cy="${y+1.3}" r=".9"/><path d="M3 ${y-.8} L5.4 ${y+.9} M3 ${y+.8} L5.4 ${y-.9}"/></g>`;
+const slip=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#9C98B3" stroke-width=".5"/>${gl(x+3,y+3,w*.45,1.6,"#0E0C18")}${lines(x+3,y+8,6,w-6)}${bars(x+3,y+h-9,w*.5,5)}`;
+const items=(x,y)=>{const c=["#3B4FB8","#1A1A1A","#C9344E","#9C98B3"];let o=`<rect x="${x}" y="${y}" width="77" height="22" rx="1" fill="none" stroke="#C9C6D6" stroke-width=".5"/>`;c.forEach((col,j)=>{const ix=x+2+(j%2)*38,iy=y+2+(j>>1)*10;o+=`<rect x="${ix}" y="${iy}" width="7" height="7" rx="1" fill="${col}"/>${gl(ix+9,iy+1.5,18,1.2,"#0E0C18")}${gl(ix+9,iy+4.2,10,1,"#C9C6D6")}`});return o};
+const out=(name,n=1)=>Array.from({length:n},()=>`<svg viewBox="-1 -1 42 62" role="img" aria-label="A 4x6 ${name} label"><rect x="-1" y="-1" width="42" height="62" rx="1.5" fill="#fff"/>${label(name)}</svg>`).join('');
+const slipOut=`<svg class="slipo" viewBox="-1 -1 42 62" role="img" aria-label="Packing slip on its own 4x6">${slip(0,0,40,60)}</svg>`;
+const L={
+ usps:{sheet:page(85,110,put("USPS",12.5,6,90)+cut(54)+lines(8,60,4,68)+`<rect x="6" y="74" width="73" height="14" rx="2" fill="none" stroke="#C9C6D6" stroke-width=".5"/>`+lines(10,78,2,60)),
+  outs:out("USPS"),incap:"Letter page, label on its side",note:"Shipping sites often put the label sideways on a full page, with a cut line. PrintCue cuts it out and turns it upright."},
+ ups:{sheet:page(85,110,put("UPS",5,6)+slip(48,6,32,60)+lines(6,76,6,72)),
+  outs:out("UPS")+slipOut,incap:"Label next to a packing slip",note:"The label and the packing slip share one page. You get the label, and the slip on its own 4x6 if you want it."},
+ fedex:{sheet:page(85,110,put("FedEx",1.6,6,0,0,.7)+put("FedEx",43.4,6,0,0,.7)+lines(6,76,5,72)),
+  outs:out("FedEx",2),incap:"Two labels on one page",note:"Two orders, one page. Each label comes out on its own 4x6."},
+ pirate:{sheet:`<svg viewBox="-3 -3 66 86" role="img" aria-hidden="true"><g opacity=".45"><rect x="16" y="0" width="40" height="60" rx="1" fill="#fff"/></g><g opacity=".7"><rect x="8" y="8" width="40" height="60" rx="1" fill="#fff"/></g><g transform="translate(0 16)">${label("USPS")}</g><rect class="hl" x="-1.6" y="14.4" width="43.2" height="63.2" rx="1.5"/></svg>`,
+  outs:out("USPS",2),incap:"A batch of 4x6 pages",note:"Already 4x6? It prints as it is, one label per page, in order. A day of orders in one PDF works the same way."},
+ ebay:{sheet:page(85,110,`<rect x="4" y="6" width="34" height="26" rx="1" fill="none" stroke="#C9C6D6" stroke-width=".5"/>${gl(7,9,18,1.6,"#0E0C18")}${lines(7,14,3,26)}${bars(7,25,20,4)}<rect x="4" y="38" width="34" height="28" rx="1" fill="none" stroke="#C9C6D6" stroke-width=".6" stroke-dasharray="2 1.5"/>${gl(10,51,22,1.3)}`+put("eBay",42,6)+lines(6,78,5,72)),
+  outs:out("eBay"),incap:"Label beside look-alike boxes",note:"Order boxes and barcodes that aren't the label get left behind. Only the real label prints."},
+ etsy:{sheet:page(85,110,put("Etsy",6,6,0,-3.5)+lines(52,8,8,28)+lines(6,76,5,72)),
+  outs:out("Etsy"),incap:"Label a little crooked",note:"A label that's slightly tilted on the page comes out straight, with every corner kept."},
+ temu:{sheet:page(85,110,gl(4,3,60,1.6,"#0E0C18")+put("USPS",12.5,7,-90)+cut(54)+`<rect x="4" y="58" width="77" height="11" rx="2" fill="none" stroke="#9C98B3" stroke-width=".5"/>`+lines(7,61,2,60)+gl(4,73,50,1.1)+items(4,78)),
+  outs:out("USPS"),incap:"Return label with an item list",note:"Marketplace returns put the label sideways above a list of items. PrintCue prints only the label, turned upright."}
+};
+const tabs=[...document.querySelectorAll('.lab-tabs [role="tab"]')],stage=document.getElementById('labstage');
+function show(k){const d=L[k];document.getElementById('labsheet').innerHTML=d.sheet;document.getElementById('labouts').innerHTML=d.outs;document.getElementById('labincap').textContent=d.incap;document.getElementById('labnote').textContent=d.note;
+ tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on)stage.setAttribute('aria-labelledby',t.id||'')});
+ stage.classList.remove('in');void stage.offsetWidth;stage.classList.add('in')}
+tabs.forEach((t,j)=>{t.id='lt-'+t.dataset.k;t.addEventListener('click',()=>show(t.dataset.k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const n=tabs[(j+d+tabs.length)%tabs.length];n.focus();show(n.dataset.k)})});
+show('usps');
+}</script>
+
+<script>{
+const svg=document.getElementById('storysvg'),story=document.getElementById('story');
+if(svg&&story){
+const NS='http://www.w3.org/2000/svg';
+const W=[3,1,2,1,4,2,1,3,1,1,2,4,1,2,3,1,2,1,1,3,2,1,4,1,2];
+const bars=(x,y,w,h)=>{let t=W.reduce((a,b)=>a+b,0)*1.5,k=w/t,o='',cx=x,on=true;for(let j=0;j<W.length*1.5|0;j++){const bw=W[j%W.length]*k;if(on)o+=`<rect x="${cx.toFixed(2)}" y="${y}" width="${bw.toFixed(2)}" height="${h}"/>`;cx+=bw;on=!on;if(cx>x+w)break}return `<g fill="#0E0C18">${o}</g>`};
+const gl=(x,y,w,h=1.3,c="#C9C6D6")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`;
+const label=`<rect x="0" y="0" width="40" height="60" fill="#fff" stroke="#0E0C18" stroke-width=".6"/><rect width="40" height="9" fill="#0E0C18"/><text x="3" y="6.4" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="4.4" fill="#fff">USPS</text><rect x="31" y="1.5" width="6.5" height="6" fill="none" stroke="#fff" stroke-width=".5"/>${gl(3,12,14,1.1,"#9C98B3")}${gl(3,14.4,10,1.1,"#9C98B3")}${gl(6,19,22,1.8,"#0E0C18")}${gl(6,22.4,26,1.8,"#0E0C18")}${gl(6,25.8,17,1.8,"#0E0C18")}<rect y="30.5" width="40" height=".5" fill="#0E0C18"/>${bars(4,34,32,13)}${gl(8,49.5,24,1.3,"#0E0C18")}${gl(5,54.5,30,1)}`;
+const slip=`<rect width="40" height="60" fill="#fff" stroke="#9C98B3" stroke-width=".6"/><text x="3" y="7" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="4" fill="#0E0C18">Packing slip</text>${gl(3,11,20,1.1,"#9C98B3")}${[0,1,2].map(j=>`<rect x="3" y="${17+j*10}" width="7" height="7" rx="1" fill="${["#3B4FB8","#C9344E","#9C98B3"][j]}"/>${gl(12,18.5+j*10,20,1.3,"#0E0C18")}${gl(12,21.5+j*10,12,1.1)}`).join('')}${gl(3,49,34,.5,"#C9C6D6")}${bars(3,52,18,5)}`;
+// the sheet: 85 x 110, label sideways on top, cut line, slip sideways below
+const sheet=`<rect width="85" height="110" rx="1.5" fill="#fff"/><g transform="translate(42.5 27) rotate(90) translate(-20 -30)">${label}</g><line x1="6" y1="54" x2="80" y2="54" stroke="#0E0C18" stroke-width=".4" stroke-dasharray="1.6 1.2"/><g transform="translate(42.5 82) rotate(90) translate(-20 -30)">${slip}</g><rect class="sbox" x="10.5" y="5" width="64" height="44" rx="1.5" fill="none" stroke="#2DD4BF" stroke-width="1.4" stroke-dasharray="3 2" opacity="0"/><rect class="sbox2" x="10.5" y="60" width="64" height="44" rx="1.5" fill="none" stroke="#A994FF" stroke-width="1.4" stroke-dasharray="3 2" opacity="0"/><g class="stag" opacity="0"><rect x="10.5" y="1.2" width="27" height="7" rx="3.5" fill="#2DD4BF"/><text x="24" y="6.2" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="4.4" fill="#0E0C18">Label 4x6</text></g><g class="stag2" opacity="0"><rect x="10.5" y="56.2" width="25" height="7" rx="3.5" fill="#A994FF"/><text x="23" y="61.2" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="4.4" fill="#0E0C18">Slip 4x6</text></g><g class="scan" opacity="0"><rect x="0" y="-10" width="85" height="10" fill="url(#scg)"/><rect x="0" y="-.6" width="85" height="1.2" fill="#2DD4BF"/></g>`;
+const T='font-family="Inter,sans-serif"',G='font-family="Space Grotesk,Inter,sans-serif"';
+const icon=(id,ball)=>`<g id="${id}"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="url(#stg)"/><rect ${ball?'id="st-pocket"':''} x="2" y="-18" width="22" height="14" rx="4" fill="#120A36" stroke="#fff" stroke-width="2"/><circle ${ball?'id="st-ball"':''} cx="-8" cy="6" r="11" fill="url(#stb)"/></g>`;
+svg.innerHTML=`<defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"/><stop offset="1" stop-color="#3517B8"/></linearGradient><linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0"/><stop offset="1" stop-color="#2DD4BF" stop-opacity=".35"/></linearGradient><radialGradient id="stb" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C9C2DE"/></radialGradient></defs>
+<path id="st-cable" fill="none" stroke="#3A3460" stroke-width="5" stroke-linecap="round"/>
+<circle id="st-dot" r="7" fill="#A994FF" opacity="0"/>
+<g id="st-phone"><rect x="-90" y="-180" width="180" height="360" rx="30" fill="#15122A" stroke="#2A2545" stroke-width="3"/><rect x="-80" y="-168" width="160" height="336" rx="22" fill="#1b1832"/><text x="0" y="-140" text-anchor="middle" ${T} font-size="13" font-weight="600" fill="#C9C6D6">Print</text><g id="st-btn"><rect x="-60" y="122" width="120" height="30" rx="15" fill="#6A45FF"/><text x="0" y="141.5" text-anchor="middle" ${T} font-size="13" font-weight="600" fill="#fff">Print</text></g><text x="0" y="108" text-anchor="middle" ${T} font-size="11" fill="#A4A2B8">Printer: PrintCue</text><text class="dcap" x="0" y="214" text-anchor="middle" ${G} font-size="17" font-weight="600" fill="#A4A2B8">Your phone</text></g>
+<g id="st-mac"><rect x="-170" y="-120" width="340" height="220" rx="14" fill="#15122A" stroke="#2A2545" stroke-width="3"/><rect x="-160" y="-110" width="320" height="200" rx="6" fill="#1b1832"/><rect x="-160" y="-110" width="320" height="16" rx="3" fill="#221E3D"/><g transform="translate(140 -102) scale(.17)">${icon('st-mini')}</g><circle cx="-148" cy="-102" r="2.6" fill="#4A4470"/><circle cx="-139" cy="-102" r="2.6" fill="#4A4470"/><g id="st-mapp" transform="translate(0 -14) scale(.9)"><g id="st-logo"></g><text x="0" y="56" text-anchor="middle" ${G} font-size="17" font-weight="600" fill="#F2F0F9">PrintCue</text></g><text id="st-m1" x="0" y="78" text-anchor="middle" ${T} font-size="12" fill="#2DD4BF" opacity="0">Found a label and a packing slip</text><text id="st-m2" x="0" y="78" text-anchor="middle" ${T} font-size="12" fill="#A994FF" opacity="0">Sent to your label printer</text><path d="M-200 100 H200 L184 116 H-184 Z" fill="#2A2545"/><text class="dcap" x="0" y="148" text-anchor="middle" ${G} font-size="17" font-weight="600" fill="#A4A2B8">Your Mac or PC</text></g>
+<g id="st-printer"><text class="dcap" x="0" y="-84" text-anchor="middle" ${G} font-size="17" font-weight="600" fill="#A4A2B8">Your label printer</text><rect x="-60" y="-66" width="120" height="16" rx="6" fill="#221E3D" stroke="#2A2545" stroke-width="2"/><rect x="-95" y="-56" width="190" height="116" rx="24" fill="#E9E6F2"/><rect x="-95" y="-56" width="190" height="40" rx="20" fill="#D4D0E2"/><rect x="-95" y="-30" width="190" height="14" fill="#D4D0E2"/><rect x="-62" y="40" width="124" height="9" rx="4.5" fill="#0E0C18"/><circle id="st-led" cx="70" cy="10" r="6" fill="#2DD4BF"/><rect x="-74" y="4" width="34" height="12" rx="6" fill="#C9C6D6"/></g>
+<clipPath id="st-clip"><rect id="st-cliprect" x="-2000" y="0" width="5000" height="5000"/></clipPath><g clip-path="url(#st-clip)">
+<g id="st-out1"><g transform="scale(2.9) translate(-20 -30)"><rect x="-1.2" y="-1.2" width="42.4" height="62.4" rx="1.5" fill="#fff"/>${label}</g></g><g id="st-out2"><g transform="scale(2.9) translate(-20 -30)"><rect x="-1.2" y="-1.2" width="42.4" height="62.4" rx="1.5" fill="#fff"/>${slip}</g></g></g>
+<g id="st-vtext" display="none" text-anchor="middle"><text x="300" y="525" ${G} font-size="27" font-weight="600" fill="#F2F0F9">Print from your phone.</text><text x="300" y="558" ${T} font-size="20" fill="#A4A2B8">One page, label and packing slip together.</text><text x="300" y="1085" ${G} font-size="27" font-weight="600" fill="#F2F0F9">PrintCue reads the page.</text><text x="300" y="1118" ${T} font-size="20" fill="#A4A2B8">On your Mac or PC, it finds the label and the slip.</text><text x="300" y="1800" ${G} font-size="27" font-weight="600" fill="#F2F0F9">Your label printer does the rest.</text><text x="300" y="1833" ${T} font-size="20" fill="#A4A2B8">Two 4x6s. One for the box, one to go inside.</text></g>
+<g id="st-sheet"><g transform="translate(-42.5 -55)">${sheet}</g></g>
+`;
+const $=id=>svg.querySelector('#'+id);
+const el={phone:$('st-phone'),btn:$('st-btn'),sheet:$('st-sheet'),mac:$('st-mac'),mapp:$('st-mapp'),m1:$('st-m1'),m2:$('st-m2'),printer:$('st-printer'),clip:$('st-cliprect'),logo:$('st-logo'),led:$('st-led'),o1:$('st-out1'),o2:$('st-out2'),cable:$('st-cable'),dot:$('st-dot')};
+// the same animated logo as the top of the page, played by scrolling
+let logoAnims=[];const hero=document.querySelector('.hero-logo');
+if(hero&&el.logo){const lg=hero.cloneNode(true);lg.querySelectorAll('.qa,.qb,.qp,metadata').forEach(n=>n.remove());lg.removeAttribute('class');lg.setAttribute('class','pc-anim v2');lg.removeAttribute('role');lg.setAttribute('aria-hidden','true');
+ ['x','y'].forEach(a=>lg.setAttribute(a,-47));lg.setAttribute('width',94);lg.setAttribute('height',94);el.logo.appendChild(lg);
+ const grab=()=>{logoAnims=lg.getAnimations?lg.getAnimations({subtree:true}):[];logoAnims.forEach(a=>a.pause())};requestAnimationFrame(()=>{grab();draw()})}
+const b1=svg.querySelector('.sbox'),b2=svg.querySelector('.sbox2'),tg1=svg.querySelector('.stag'),tg2=svg.querySelector('.stag2'),scan=svg.querySelector('.scan'),vtext=$('st-vtext'),dcaps=[...svg.querySelectorAll('.dcap')];
+const steps=[...document.querySelectorAll('.story-steps li')];
+// mac: [x,y,scale]; screen: where the sheet sits on the Mac; cable: bezier from Mac to printer
+const wideL=(a,b,d)=>({w:1200,h:585,phone:[a,285,1.25],mac:[b,275,1.05],screen:[b,264],sheetS:1.65,inS:1.35,printer:[d,235,1.45],slot:[d,300],o1:[d-72,478],o2:[d+72,478],oS:.86,cable:[[b+212,389],[b+250,389],[d-150,285],[d-128,285]]});
+const L={wide:wideL(200,600,1000),
+ vert:{w:600,h:1870,phone:[300,250,1.05],mac:[300,860,1.25],screen:[300,846],sheetS:1.65,inS:1.6,printer:[300,1420,1.5],slot:[300,1487],o1:[200,1640],o2:[400,1640],oS:1.15,cable:[[300,1150],[300,1195],[300,1220],[300,1262]],
+  keys:[[150,0],[260,.05],[460,.26],[846,.39],[1000,.62],[1150,.66],[1262,.72],[1480,.82],[1560,.9],[1660,.97]]}};
+const cl=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mix=(a,b,t)=>a+(b-a)*t;
+const bz=(c,t)=>{const u=1-t;return [0,1].map(i=>u*u*u*c[0][i]+3*u*u*t*c[1][i]+3*u*t*t*c[2][i]+t*t*t*c[3][i])};
+const pin=svg.parentNode,stepsEl=pin.querySelector('.story-steps');
+let mode='',ticking=false;
+function size(){const c=L[mode];if(mode==='vert'){const w=pin.clientWidth;svg.style.width=w+'px';svg.style.height=(w*c.h/c.w)+'px';pin.style.top='';return}const tall=false,hd=pin.querySelector('.head'),sh=(stepsEl?stepsEl.offsetHeight:0)+(hd?hd.offsetHeight+20:0),availW=Math.min(pin.clientWidth,1280),availH=innerHeight-80-sh-36,k=Math.max(.2,Math.min(availW/c.w,availH/c.h));svg.style.width=(c.w*k)+'px';svg.style.height=(c.h*k)+'px';
+ if(!tall){const lis=[...stepsEl.children],sr=svg.getBoundingClientRect();if(sr.width>0&&lis.length===3){const x=lis.map(li=>{const q=li.getBoundingClientRect();return (q.left+q.width/2-sr.left)/sr.width*1200});L.wide=wideL(...x.map(v=>Math.max(130,Math.min(1070,v))))}}
+ pin.style.top=Math.max(64,(innerHeight-pin.offsetHeight)/2+24)+'px'}
+function draw(){ticking=false;
+ const m=innerWidth<700?'vert':'wide';if(m!==mode){mode=m;const v=m==='vert';vtext.setAttribute('display',v?'inline':'none');dcaps.forEach(t=>t.setAttribute('display',v?'none':'inline'));svg.setAttribute('viewBox',`0 0 ${L[m].w} ${L[m].h}`);size();const q=L[mode].cable;el.cable.setAttribute('d',`M${q[0]} C${q[1]} ${q[2]} ${q[3]}`)}const c=L[mode];
+ const r=story.getBoundingClientRect(),t0=parseFloat(pin.style.top)||70,run=r.height-pin.offsetHeight;
+ const vert=mode==='vert';let p;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)p=1;
+ else if(vert){const sr=svg.getBoundingClientRect(),fy=(innerHeight*.55-sr.top)*c.w/Math.max(1,sr.width),K=c.keys;p=fy<=K[0][0]?0:1;
+  for(let i=1;i<K.length;i++)if(fy<K[i][0]){p=mix(K[i-1][1],K[i][1],(fy-K[i-1][0])/(K[i][0]-K[i-1][0]));break}}
+ else p=run>0?cl((t0-r.top)/run):1;
+ const tf=(g,a)=>g.setAttribute('transform',`translate(${a[0]} ${a[1]}) scale(${a[2]})`);
+ tf(el.phone,c.phone);tf(el.mac,c.mac);tf(el.printer,c.printer);
+ el.btn.setAttribute('opacity',mix(1,.5,seg(p,.02,.05)));
+ // on the phone: a quick scan of the page, then a box around the label and the slip
+ const sc=seg(p,.05,.17);scan.setAttribute('transform',`translate(0 ${mix(2,108,sc)})`);scan.setAttribute('opacity',sc>0&&sc<1?1:0);
+ const k1=seg(p,.16,.21),k2=seg(p,.19,.24);b1.setAttribute('opacity',k1);tg1.setAttribute('opacity',k1);b2.setAttribute('opacity',k2);tg2.setAttribute('opacity',k2);
+ // sheet: lifts off the phone, lands on the Mac screen, then goes into PrintCue
+ const fly=vert?seg(p,.26,.39):ease(seg(p,.26,.39)),gone=ease(seg(p,.46,.54));
+ const ph=[c.phone[0],c.phone[1]-20*c.phone[2]];
+ const sx=mix(ph[0],c.screen[0],fly),sy=mix(ph[1],c.screen[1],fly)-(vert?0:60*Math.sin(Math.PI*fly));
+ const ss=mix(c.sheetS*c.phone[2],c.inS,fly)*mix(1,.15,gone);
+ el.sheet.setAttribute('transform',`translate(${sx} ${sy}) scale(${ss})`);
+ el.sheet.setAttribute('opacity',1-seg(p,.5,.55));
+ el.mapp.setAttribute('opacity',cl(1-seg(p,.32,.37)+seg(p,.53,.57)));
+ el.m1.setAttribute('opacity',seg(p,.38,.42)*(1-seg(p,.52,.55)));
+  // PrintCue's logo plays its bank shot into the printer pocket
+ const lt=seg(p,.56,.68)*4450;logoAnims.forEach(a=>{try{a.currentTime=lt}catch(e){}});
+ // then the job travels down the cable to the label printer
+ const go=seg(p,.65,.72);const d=bz(c.cable,ease(go));
+ el.dot.setAttribute('cx',d[0]);el.dot.setAttribute('cy',d[1]);el.dot.setAttribute('opacity',go>0&&go<1?1:0);
+ el.m2.setAttribute('opacity',seg(p,.65,.69));
+ const work=seg(p,.7,.82);el.led.setAttribute('fill',work>0&&work<1?'#6A45FF':'#2DD4BF');
+ // two labels come out of the label printer
+ // two labels print out of the printer's slot, then drop to their spots
+ const sy0=c.slot[1],lh=60*2.9*c.oS;el.clip.setAttribute('y',sy0);
+ const put=(g,a,b,to)=>{const pr=ease(seg(p,a,b)),mv=ease(seg(p,b,b+.06));
+  const y1=mix(sy0-lh/2-6,sy0+lh/2+6,pr);const x=mix(c.slot[0],to[0],mv),y=mix(y1,to[1],mv);
+  g.setAttribute('transform',`translate(${x} ${y}) scale(${c.oS})`);g.setAttribute('opacity',p>a?1:0)};
+ put(el.o1,.72,.8,c.o1);put(el.o2,.82,.9,c.o2);
+ const st=p<.3?0:p<.66?1:2;steps.forEach((li,j)=>li.classList.toggle('on',j===st));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',()=>{mode='';draw()});draw();
+}}</script>
 </body>
 </html>

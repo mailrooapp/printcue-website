@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PrintCue Help</title>
+<meta name="claude:search" content="The help page of the PrintCue website. It walks through setting up PrintCue on a Mac in four steps, how to print from each kind of device, and fixes for common problems such as a printer that doesn't show up, a job that doesn't print, wrong paper size, shipping labels and sleep. Dark page with violet and teal accents, numbered step cards and fold-open answers. Also called support page, troubleshooting guide or setup guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Set up PrintCue in four steps, and fix the most common printing problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0C18;--bg2:#15122A;--line:#2A2545;--ink:#F2F0F9;--soft:#C9C6D6;--mute:#A4A2B8;--vi:#6A45FF;--vi2:#A994FF;--teal:#2DD4BF;--deep:#120A36;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1;margin:0}
+h1{font-size:clamp(44px,7.4vw,96px)}
+h2{font-size:clamp(32px,4.6vw,56px)}
+h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.15}
+p{margin:0;color:var(--soft)}
+a{color:inherit}
+b{color:var(--ink);font-weight:600}
+.w{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4.5vw,48px)}
+.grad{background:linear-gradient(95deg,var(--vi2) 0%,#fff 45%,var(--teal) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-block;font:600 14px/1 "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 17px Inter;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--vi);color:#fff;box-shadow:0 14px 44px -10px #6A45FFcc}
+.btn.p:hover{background:#7b5aff}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chips a,summary::after{transition:none}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:#0E0C18d9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #2A254580}
+nav.top .w{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font:700 26px "Space Grotesk";letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.mark{width:46px;height:46px;flex:none}
+.brand small{font:600 14px/1 "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-left:2px}
+.back{margin-left:auto;display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;color:var(--soft);text-decoration:none;border-radius:999px}
+.back:hover{color:#fff;background:#ffffff0d}
+nav.top .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:560px){.back,.brand small{display:none}nav.top .btn{margin-left:auto;padding:0 16px}.brand{font-size:22px}.mark{width:40px;height:40px}}
+
+/* hero */
+.hero{position:relative;padding:clamp(64px,10vw,130px) 0 clamp(40px,6vw,72px);overflow:clip}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:120%;background:radial-gradient(50% 50% at 28% 40%,#6A45FF3d 0%,transparent 70%),radial-gradient(40% 40% at 82% 30%,#2DD4BF1f 0%,transparent 70%);pointer-events:none}
+.hero .w{position:relative}
+.lead{font-size:clamp(19px,1.9vw,24px);color:var(--soft);max-width:28em;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0;padding:0;list-style:none}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#15122Acc;color:var(--soft);font:500 15px Inter;text-decoration:none;transition:border-color .2s,color .2s}
+.chips a:hover{border-color:var(--vi2);color:#fff}
+
+section{padding:clamp(56px,8vw,104px) 0}
+section+section{border-top:1px solid #2A254580}
+.head{max-width:34em;margin-bottom:clamp(28px,4vw,48px)}
+.head p{font-size:clamp(18px,1.6vw,21px);margin-top:18px}
+
+/* setup */
+.need{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:20px 26px;list-style:none;background:var(--bg2);border:1px solid var(--line);border-radius:22px;color:var(--soft);font-size:16px}
+.need li{display:flex;align-items:center;gap:10px}
+.need li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps>li{counter-increment:s;position:relative;background:linear-gradient(160deg,#1B1638 0%,var(--bg2) 60%);border:1px solid var(--line);border-radius:var(--r);padding:30px 30px 32px}
+.steps>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--vi);color:#fff;font:700 20px "Space Grotesk";box-shadow:0 10px 30px -8px #6A45FFcc;margin-bottom:20px}
+.steps h3{margin-bottom:10px}
+.steps p+p{margin-top:10px}
+.tip{font-size:15px;color:var(--mute)}
+.tip b{color:var(--soft)}
+.after{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.after{grid-template-columns:minmax(0,1fr)}}
+.after div{border:1px solid var(--line);border-radius:22px;padding:22px 24px;background:#15122A80}
+.after b{display:block;font:600 18px "Space Grotesk";letter-spacing:-.01em;margin-bottom:6px}
+.after p{font-size:15.5px}
+
+/* devices */
+.devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.devices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.devices{grid-template-columns:minmax(0,1fr)}}
+.devices div{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px}
+.devices h3{font-size:20px;margin-bottom:10px}
+.devices p{font-size:15.5px}
+
+/* fixes */
+.fix{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:900px){.fix{grid-template-columns:minmax(0,1fr)}}
+.fix .side{position:sticky;top:100px}
+@media(max-width:900px){.fix .side{position:static}}
+.fix .side h2{font-size:clamp(30px,3.6vw,46px)}
+.fix .side p{margin-top:16px;font-size:17px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:600 clamp(18px,1.7vw,20px)/1.3 "Space Grotesk";letter-spacing:-.01em;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--vi2);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+.a{padding:0 0 24px;max-width:40em}
+.a p+p,.a p+ol,.a p+ul,.a ol+p,.a ul+p{margin-top:12px}
+.a ol,.a ul{margin:0;padding-left:22px;color:var(--soft)}
+.a li{margin:6px 0}
+.a li::marker{color:var(--vi2);font-weight:600}
+.says{display:inline-block;padding:1px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font:500 14.5px Inter;white-space:nowrap}
+
+/* contact */
+.contact .card{position:relative;overflow:clip;border-radius:calc(var(--r) + 8px);border:1px solid #3a2f7a;background:linear-gradient(150deg,#241a66 0%,var(--deep) 55%,#0f1a2e 100%);padding:clamp(32px,5vw,64px)}
+.contact h2{margin-bottom:18px}
+.contact .card>p{font-size:clamp(18px,1.6vw,21px);max-width:32em}
+.contact ol{margin:26px 0 30px;padding-left:22px;color:var(--soft);max-width:36em}
+.contact li{margin:8px 0}
+.contact li::marker{color:var(--teal);font-weight:600}
+.mail{font:600 clamp(18px,1.8vw,22px) "Space Grotesk";color:var(--teal);margin-top:18px}
+.mail a{color:inherit}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .w{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .links{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft)}
+footer a:hover{color:#fff}
+footer span{flex-basis:100%}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="w">
+    <a class="brand" href="../" aria-label="PrintCue home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="bg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E50F5"/><stop offset="1" stop-color="#3517B8"/></linearGradient><radialGradient id="ball-h" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F0FA"/><stop offset="1" stop-color="#C9C2DE"/></radialGradient><filter id="blur-h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter><filter id="blur2-h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter><filter id="sh-h" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="sq-h"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg-h)"/><g clip-path="url(#sq-h)"><circle cx="300" cy="260" r="260" fill="#A994FF" opacity=".35" filter="url(#blur2-h)"/><rect x="352" y="706" width="200" height="34" rx="17" fill="#FFFFFF" opacity=".95"/><path d="M338 552 L452 688 L728 368" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 56"/><g transform="rotate(0 727.0 256.0)" opacity="1" ><path d="M676 176 H768 L802 210 V312 Q802 336 778 336 H676 Q652 336 652 312 V200 Q652 176 676 176 Z" fill="#FFFFFF" stroke="none" stroke-width="6"/><path d="M768 176 V196 Q768 210 782 210 H802" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="6"/><rect x="674" y="226" width="92" height="18" rx="9" fill="#6A45FF" opacity="0.55"/><rect x="674" y="270" width="55.199999999999996" height="18" rx="9" fill="#6A45FF" opacity="0.55"/></g><rect x="582" y="300" width="272" height="150" rx="44" fill="#120A36" stroke="#FFFFFF" stroke-width="10"/><rect x="626" y="326" width="184" height="18" rx="9" fill="#FFFFFF" opacity=".8"/><circle cx="818" cy="414" r="11" fill="#2DD4BF"/><circle cx="290" cy="494" r="74" fill="url(#ball-h)"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZWQ4ZGJiMS0zNWYzLTRlYWItYTBmMS04YWNkOGFhODNmNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOCaV5X8u7SGEiCWNxGT6e8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNTU2YzNhMy1jMjU2LTQ5MmEtYWQ2Ni02Y2I1NTI2ZTk1NzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSLisb2LEimAr0vtS55+viwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghfoZpKReIQHhqjAfGErfk7wSf+dxHpX9P8CYSAa12eqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLh3p3dhB9XeA5JBOAuyzTkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICsWNdwofnpDo/fwN0BQfjCDmBy73uU6j/s7NXnFX3/MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQhqZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZlZDhkYmIxLTM1ZjMtNGVhYi1hMGYxLThhY2Q4YWE4M2Y0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY3YzEyY2QzLTgwMWItNGEzZi1iMjQ3LTQwODQyYjc1ZjA1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCF+hmkpF4hAeGqMB8YSt+TvBJ/53Eelf0/wJhIBrXZ6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggj27l5Ub/Y+ErshlG01WQ4hokGW4uxp0W52gxuSDaacqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRcISvmvQxy2gd11iXp5uuE8iZ3XqOgbTCPxFmwJZ+at0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP++rPWKOaqdwX/ltvWfRHPyUeSb6G6iWEvFWuh2oBvicRJ+4Pf4/G92KC2WiMtNrak59abH/kXqYJA9AeiXK08=</c2pa:manifest></metadata></svg>PrintCue <small>Help</small></a>
+    <a class="back" href="../">Back to PrintCue</a>
+    <a class="btn p" href="../#get">Get PrintCue</a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="w">
+    <span class="kick">Help</span>
+    <h1>Stuck? Let's get you <span class="grad">printing.</span></h1>
+    <p class="lead">Set up takes a few minutes. Most fixes take one.</p>
+    <ul class="chips" aria-label="Jump to">
+      <li><a href="#setup">Set up</a></li>
+      <li><a href="#devices">Print from any device</a></li>
+      <li><a href="#missing">Printer doesn't show up</a></li>
+      <li><a href="#nothing">Nothing prints</a></li>
+      <li><a href="#paper">Paper and darkness</a></li>
+      <li><a href="#labels">Shipping labels</a></li>
+      <li><a href="#sleep">Sleep and restarts</a></li>
+      <li><a href="#unlock">Buying and unlocking</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="setup">
+  <div class="w">
+    <div class="head">
+      <span class="kick">Start here</span>
+      <h2>Set up in four steps.</h2>
+      <p>PrintCue runs on the Mac your printer is plugged into. Your phone needs nothing installed.</p>
+    </div>
+    <ul class="need" aria-label="What you need">
+      <li>A Mac on macOS 14 Sonoma or later</li>
+      <li>Your printer, plugged into that Mac by USB and turned on</li>
+      <li>Your phone on the same Wi-Fi as the Mac</li>
+    </ul>
+    <ol class="steps">
+      <li>
+        <h3>Open PrintCue.</h3>
+        <p>Setup starts by itself the first time. PrintCue lives in the menu bar, at the top of your screen. Click its icon, then <b>Open PrintCue</b>, any time you want the window back.</p>
+      </li>
+      <li>
+        <h3>Choose your printer.</h3>
+        <p>Find it under <b>On this Mac</b> and click <b>Share</b>.</p>
+        <p class="tip"><b>Not in the list?</b> Look under <b>Plugged in, not set up yet</b>. Click <b>Set Up</b> and enter your Mac password when macOS asks. In the Mac App Store version, click <b>Add in Settings</b>, add the printer in Printers &amp; Scanners, and it shows up in PrintCue a few seconds later.</p>
+      </li>
+      <li>
+        <h3>Share it.</h3>
+        <p>Give the printer a name. That's the name you'll see on your phone. Tick the box, then click <b>Share Printer</b>.</p>
+        <p class="tip"><b>macOS asks about your local network.</b> Click <b>Allow</b>. Without it, your phone can't find the printer.</p>
+      </li>
+      <li>
+        <h3>Print a test page.</h3>
+        <p>On your iPhone or iPad, open any photo or web page. Tap <b>Share</b>, then <b>Print</b>. Choose your printer and tap <b>Print</b>.</p>
+        <p class="tip">Paper comes out, PrintCue says <b>You're all set</b>, and you're done.</p>
+      </li>
+    </ol>
+    <div class="after">
+      <div><b>Keep it running.</b><p>In Settings, turn on <b>Open PrintCue at login</b>. Your printer is ready every time the Mac starts.</p></div>
+      <div><b>Keep it awake.</b><p>A sleeping Mac can't print. In Settings, turn on <b>Keep this Mac awake while plugged in</b>.</p></div>
+      <div><b>Close the window.</b><p>Sharing keeps going. It stops only when you click <b>Stop Sharing</b> or quit PrintCue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devices">
+  <div class="w">
+    <div class="head">
+      <span class="kick">Every device</span>
+      <h2>Tap Print. Pick your printer.</h2>
+      <p>Anything on the same Wi-Fi as your Mac can print.</p>
+    </div>
+    <div class="devices">
+      <div><h3>iPhone and iPad</h3><p>Tap <b>Share</b>, then <b>Print</b>. Choose your printer. Tap <b>Print</b>.</p></div>
+      <div><h3>Android</h3><p>Use <b>Print</b> in the app you're printing from, then choose your printer from the list.</p></div>
+      <div><h3>Another Mac</h3><p>Open System Settings, then Printers &amp; Scanners. Click <b>Add Printer</b> and pick your printer's name.</p></div>
+      <div><h3>Windows PC</h3><p>You add the printer once. PrintCue shows the steps and the address to type: open <b>Settings</b>, pick your printer, and look under <b>This Mac and other computers</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="missing">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Fix it</span>
+      <h2>My printer doesn't show up.</h2>
+      <p>Almost always the network or a sleeping Mac. Work down the list.</p>
+    </div>
+    <div>
+      <details open><summary>Check the three basics</summary><div class="a">
+        <ol>
+          <li><b>Same Wi-Fi.</b> Your phone and your Mac have to be on the same network. A guest network usually doesn't count.</li>
+          <li><b>Mac awake.</b> Wake the Mac and look again.</li>
+          <li><b>Sharing on.</b> Open PrintCue. Your printer should say <span class="says">Sharing is on</span>. If it says <span class="says">Sharing is off</span>, click <b>Turn On Sharing</b>.</li>
+        </ol>
+        <p>Then close the Print screen on your phone and open it again. Give it a few seconds.</p>
+      </div></details>
+      <details><summary>Let PrintCue use your network</summary><div class="a">
+        <p>On the Mac, open System Settings. Go to <b>Privacy &amp; Security</b>, then <b>Local Network</b>, and turn on <b>PrintCue</b>.</p>
+        <p>This is the switch macOS asked about during setup. If it's off, PrintCue can't tell your phone the printer is there.</p>
+      </div></details>
+      <details><summary>Run Fix Printing</summary><div class="a">
+        <p>Open PrintCue and click <b>Fix Printing</b>, then <b>Check Again</b>. PrintCue checks your Mac's print system, each shared printer and the network, and tells you what to do about anything it finds.</p>
+      </div></details>
+      <details><summary>It says "Sharing couldn't start"</summary><div class="a">
+        <p>Something else on the Mac is in PrintCue's way. Most often it's a second copy of PrintCue that's still open.</p>
+        <p>Look for two PrintCue icons in the menu bar. Click the extra one and choose <b>Quit</b>. Then click <b>Try Again</b>.</p>
+      </div></details>
+      <details><summary>My printer shows up twice</summary><div class="a">
+        <p>That happens for a little while after you rename it. Devices remember the old name for a bit. Pick the new name. The old one goes away.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="nothing">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Fix it</span>
+      <h2>I tapped Print. Nothing came out.</h2>
+      <p>PrintCue keeps track of every job, so you can see exactly where it stopped.</p>
+    </div>
+    <div>
+      <details open><summary>See where the job went</summary><div class="a">
+        <p>Open PrintCue and click <b>Activity</b>. Each job shows its steps: received, added to the queue, sent to the printer. The last step tells you where to look.</p>
+        <p>No job in the list means it never reached your Mac. Go to <a href="#missing" style="color:var(--teal)">My printer doesn't show up</a>.</p>
+      </div></details>
+      <details><summary>It says "Printer disconnected"</summary><div class="a">
+        <p>Your Mac can't find the printer. Check the USB cable at both ends and make sure the printer is turned on.</p>
+        <p>Your jobs wait on the Mac. They print when the same printer is back.</p>
+      </div></details>
+      <details><summary>It says "Printing is paused"</summary><div class="a">
+        <p>The Mac's print queue for that printer is paused. Click <b>Open Print Queue</b>, then <b>Resume</b>. Waiting jobs print in order.</p>
+      </div></details>
+      <details><summary>It says "A print job needs attention"</summary><div class="a">
+        <p>Check whether the page came out. If it didn't, print it again from your device. PrintCue never sends a job twice on its own, so you won't get a surprise duplicate.</p>
+      </div></details>
+      <details><summary>It says "Printer removed from this Mac"</summary><div class="a">
+        <p>The printer isn't set up on your Mac anymore, so sharing stopped. Click <b>Choose a Printer</b> and share it again. Your other settings are kept.</p>
+      </div></details>
+      <details><summary>It worked before, and now printing is paused</summary><div class="a">
+        <p>Your free trial may have ended. Your settings are safe. Unlock PrintCue and printing picks up where it left off. See <a href="#unlock" style="color:var(--teal)">Buying and unlocking</a>.</p>
+      </div></details>
+      <details><summary>I want that page again</summary><div class="a">
+        <p>Open PrintCue and click <b>History</b>. Click the print, then <b>Reprint</b>. History holds your last 100 prints and stays on your Mac. You can turn it off in Settings.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Fix it</span>
+      <h2>It printed. It looks wrong.</h2>
+      <p>Size and darkness are set in PrintCue, once, for every device.</p>
+    </div>
+    <div>
+      <details open><summary>Wrong size, cut off or tiny</summary><div class="a">
+        <p>Tell PrintCue what's loaded in the printer.</p>
+        <ol>
+          <li>Open PrintCue and click <b>Settings</b>.</li>
+          <li>Pick your printer.</li>
+          <li>Under <b>Paper size</b>, set <b>Loaded in the printer</b> to the paper or label you loaded.</li>
+        </ol>
+        <p>Phones send every job at that size. Change it whenever you load something different. You don't need to touch your Mac's own printer settings.</p>
+      </div></details>
+      <details><summary>Too light or too dark</summary><div class="a">
+        <p>Open <b>Settings</b>, pick your printer, and change <b>Darkness</b>. It applies to every job sent through PrintCue. It's set on the Mac, not on your phone.</p>
+        <p>Some printers don't have a darkness setting PrintCue can change. PrintCue tells you if yours is one of them.</p>
+      </div></details>
+      <details><summary>My phone asks for a password</summary><div class="a">
+        <p>Someone turned on <b>Require a password</b> for that printer. Open <b>Settings</b>, pick the printer, and look under <b>Password</b>. The user name and password are set there. You can save a new password or turn it off.</p>
+        <p>Devices ask the first time they print.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="labels">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Fix it</span>
+      <h2>Shipping labels.</h2>
+      <p>On a label printer, PrintCue finds the label on a full page and prints just the label.</p>
+    </div>
+    <div>
+      <details open><summary>It says "A label needs a quick look"</summary><div class="a">
+        <p>PrintCue wasn't sure where the label is, so it waited instead of guessing. Nothing is wasted.</p>
+        <ol>
+          <li>Open the label check. It's in the notification, or in the menu bar under <b>Labels waiting for a look</b>.</li>
+          <li>Move the box over the label.</li>
+          <li>Tick <b>Remember this layout for next time</b>, then print.</li>
+        </ol>
+        <p>The next sheet like it prints by itself.</p>
+      </div></details>
+      <details><summary>I want the whole page, not just the label</summary><div class="a">
+        <p>Open <b>Settings</b>, pick your label printer, and set <b>Fit shipping labels</b> to <b>Off</b>. Set it back to <b>Auto</b> when you want PrintCue to find labels again.</p>
+      </div></details>
+      <details><summary>The packing slip</summary><div class="a">
+        <p>You choose what happens to it. Open <b>Settings</b>, pick your label printer, and look under <b>Shipping labels</b>. Skip the slip, print it on its own label, or send it to a paper printer.</p>
+      </div></details>
+      <details><summary>The printer ran out of labels mid-batch</summary><div class="a">
+        <p>Load a new roll. With <b>Keep new prints in PrintCue until the printer is ready</b> turned on in Settings, the waiting labels go out by themselves, in order.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="sleep">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Fix it</span>
+      <h2>Sleep and restarts.</h2>
+      <p>Your printer is there whenever your Mac is.</p>
+    </div>
+    <div>
+      <details open><summary>The printer disappears after a while</summary><div class="a">
+        <p>Your Mac went to sleep. Open <b>Settings</b> and turn on <b>Keep this Mac awake while plugged in</b>. The screen can still turn off.</p>
+        <p>On a MacBook, keep it plugged in and leave the lid open. Closing the lid puts it to sleep.</p>
+      </div></details>
+      <details><summary>Printing while the Mac sleeps</summary><div class="a">
+        <p>It can work, with two things in place:</p>
+        <ul>
+          <li><b>Wake for network access</b> turned on for your Mac.</li>
+          <li>A <b>HomePod or Apple TV</b> on the same Wi-Fi. It keeps the printer showing on your phone and wakes the Mac when you print.</li>
+        </ul>
+        <p>Open <b>Settings</b> and look under <b>Print while the Mac sleeps</b>. PrintCue shows what's ready and what's missing. The first print takes a few extra seconds while the Mac wakes up.</p>
+      </div></details>
+      <details><summary>The printer is gone after a restart</summary><div class="a">
+        <p>PrintCue has to be running. Open <b>Settings</b> and turn on <b>Open PrintCue at login</b>.</p>
+        <p>If you downloaded PrintCue from this website, you can also turn on <b>Keep printers shared when logged out</b>. Your printer stays shared even when no one is logged in. macOS asks for your Mac password once.</p>
+      </div></details>
+      <details><summary>I quit PrintCue and the printer vanished</summary><div class="a">
+        <p>Quitting stops sharing. Open PrintCue again and the printer comes back. Closing the window is fine. PrintCue keeps working from the menu bar.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section id="unlock">
+  <div class="w fix">
+    <div class="side">
+      <span class="kick">Your copy</span>
+      <h2>Buying and unlocking.</h2>
+      <p>Free for 14 days. Then $9.99, one time. No subscription.</p>
+    </div>
+    <div>
+      <details open><summary>My trial ended</summary><div class="a">
+        <p>Printing pauses and your settings stay safe. Open PrintCue and unlock it. Everything picks up where it left off.</p>
+      </div></details>
+      <details><summary>I bought it on the Mac App Store</summary><div class="a">
+        <p>You pay once with your Apple Account, and it covers every Mac signed in to that account.</p>
+        <p>New Mac, or you reinstalled? Open PrintCue and click <b>Restore Purchases</b>.</p>
+      </div></details>
+      <details><summary>I bought it on this website</summary><div class="a">
+        <p>Open PrintCue and choose <b>Unlock PrintCue</b>. Enter the email you bought it with and your license key. Both are in your purchase email. The key starts with PRINTCUE-.</p>
+        <p>PrintCue checks your key online once, then works offline for up to 30 days at a time.</p>
+      </div></details>
+      <details><summary>Moving to a new Mac</summary><div class="a">
+        <p>One key covers up to five Macs. To free one up, open the unlock screen on the old Mac and click <b>Remove from This Mac</b>. Then enter your key on the new one.</p>
+        <p>Old Mac gone? Enter your key on the new one anyway. If the key is already on five Macs, PrintCue lists them so you can remove one right there.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="w">
+    <div class="card">
+      <span class="kick">Still stuck?</span>
+      <h2>Tell us. We'll sort it out.</h2>
+      <p>Send us a short note and one file, and we can usually see the problem right away.</p>
+      <ol>
+        <li>Open PrintCue and click <b>Fix Printing</b>.</li>
+        <li>Click <b>Export Diagnostic Report</b> and save the file. It lists printer names and job times, not what you printed.</li>
+        <li>Email it to us with your printer's make and model, and what you were printing from.</li>
+      </ol>
+      <p class="mail"><a href="mailto:support@printcue.app">support@printcue.app</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="links">
+      <a href="../">PrintCue home</a>
+      <a href="#top">Back to top</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="mailto:support@printcue.app">support@printcue.app</a>
+    </div>
+    <span>&copy; 2026 PrintCue. Made for Mac. AirPrint, iPhone, iPad, Mac, HomePod and Apple TV are trademarks of Apple Inc. Android is a trademark of Google LLC. Windows is a trademark of Microsoft Corporation. PrintCue is not made or endorsed by Apple, Google or Microsoft. Other product and company names are trademarks of their owners.</span>
+  </div>
+</footer>
+</body>
+</html>
